@@ -193,13 +193,18 @@
  },
  {
   "id": "I13",
-  "name": "Shared Facebook post",
-  "url": "https://www.facebook.com/share/p/1CiQEX21eg/",
+  "name": "Adobe Firefly",
+  "url": "https://firefly.adobe.com/",
   "type": "website",
-  "description": "",
-  "placements": [],
-  "active": false,
-  "note": "Owner has not said what this post is. Not published until identified."
+  "description": "Turn a few words into images with Adobe's AI creative studio. Adobe says free generations refresh daily.",
+  "placements": [
+   [
+    "M01",
+    "C02"
+   ]
+  ],
+  "active": true,
+  "note": "Deryck's link was a Facebook post by Adobe Firefly pointing to firefly.adobe.com; we link the site directly. Owner to confirm. Needs its own picture (s21_adobe_firefly)."
  },
  {
   "id": "I14",
