@@ -24,9 +24,9 @@ main{outline:none;min-height:60vh}
 /* ---------- header ---------- */
 .site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-in{max-width:var(--max);margin:0 auto;padding:10px var(--edge);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,2vw,28px)}
-.brand{display:flex;flex-direction:column;line-height:1.1;gap:3px;min-width:0}
-.brand-name{font-family:var(--serif);font-weight:800;font-size:clamp(22px,2.3vw,32px);letter-spacing:-.01em;color:var(--brand);white-space:nowrap}
-.brand-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(11px,1vw,14px);color:var(--ink-soft);white-space:nowrap}
+.brand{display:block;line-height:0;min-width:0}
+.brand img{height:clamp(34px,3.4vw,50px);width:auto;max-width:none;transition:opacity .2s}
+.brand:hover img{opacity:.85}
 .masters{display:flex;justify-content:center;gap:clamp(2px,1vw,10px)}
 .m-tab{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px clamp(8px,1.2vw,18px) 6px;border-radius:12px;position:relative;transition:background .2s,transform .2s}
 .m-tab img{width:clamp(44px,4.4vw,64px);height:auto;mix-blend-mode:multiply;transition:transform .25s}
@@ -125,10 +125,19 @@ main{outline:none;min-height:60vh}
 .s-block{margin-bottom:30px}
 
 /* ---------- footer ---------- */
-.site-foot{border-top:1px solid var(--line);background:var(--wash);padding:26px 0}
-.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.foot-brand{font-family:var(--serif);font-weight:800;color:var(--brand);font-size:18px}
-.foot-note{font-size:13px;color:var(--ink-soft)}
+.site-foot{border-top:1px solid var(--line);background:var(--wash);padding:28px 0}
+.foot-in{display:grid;gap:16px;justify-items:center;text-align:center}
+.foot-logo img{height:34px;width:auto}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+.foot-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.foot-links a:hover{text-decoration-color:currentColor}
+.foot-note{font-size:13px;color:var(--ink-soft);max-width:60ch}
+.prose{max-width:720px}
+.prose h1{font-family:var(--serif);font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.015em;margin-bottom:18px}
+.prose h2{font-family:var(--serif);font-weight:700;font-size:24px;margin:28px 0 8px}
+.prose p{margin:0 0 14px;font-size:17px;color:#2b3550}
+.prose ul{margin:0 0 16px;padding-left:22px}.prose li{margin-bottom:6px;font-size:17px;color:#2b3550}
+.prose a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 .noscript{padding-block:40px;text-align:center}
 
 /* ---------- responsive ---------- */
@@ -137,7 +146,6 @@ main{outline:none;min-height:60vh}
   .m-head{grid-template-columns:auto 1fr auto;grid-template-areas:"ic txt btn"}
   .m-head img{width:84px}
   .m-head p{max-width:none}
-  .brand-tag{display:none}
 }
 @media (max-width:860px){
   .site-in{grid-template-columns:1fr auto;grid-template-areas:"brand search" "nav nav";row-gap:2px}
@@ -165,7 +173,7 @@ main{outline:none;min-height:60vh}
 }
 @media (min-width:761px){.hero-box img.collage{display:none}}
 @media (max-width:620px){
-  .brand-name{font-size:21px}
+  .brand img{height:32px}
   .m-head{grid-template-columns:auto 1fr;grid-template-areas:"ic txt" "btn btn"}
   .m-head img{width:64px}
   .master{padding:14px;border-radius:16px}

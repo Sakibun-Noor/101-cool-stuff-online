@@ -1,7 +1,33 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/m/:path*", "destination": "/index.html" },
-    { "source": "/search", "destination": "/index.html" }
+    {
+      "source": "/m/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms-of-use",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/index.html"
+    }
   ]
 }

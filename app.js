@@ -3,9 +3,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ICONS = { ai: 'AI_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
 const SITE = '101 Cool Stuff Online';
-const IMG = (file, size = 'md') => `/assets/img/${size}/${file}`;
+const IMG = (file, size = 'md') => /^https?:/.test(file) ? file : `/assets/img/${size}/${file}`;
+const PAGES = { about: 'About Us', contact: 'Contact Us', 'privacy-policy': 'Privacy Policy', 'terms-of-use': 'Terms of Use', disclaimer: 'Disclaimer' };
 
 const [tax, cfg, itemsRaw] = await Promise.all(['taxonomy', 'site', 'items'].map(n => fetch(`/data/${n}.json`).then(r => r.json())));
+const pageHtml = Object.fromEntries(await Promise.all(Object.keys(PAGES).map(async k => [k, await fetch(`/data/pages/${k}.html`).then(r => r.text())])));
 const masters = tax.masters;
 const mBySlug = Object.fromEntries(masters.map(m => [m.slug, m]));
 const mById = Object.fromEntries(masters.map(m => [m.id, m]));
@@ -30,9 +32,9 @@ function crumbs(trail) {
 function itemCard(i, ctx) {
   const [pm, pc] = ctx || i.placements[0];
   const cat = cById[pc], mas = mById[pm];
-  const label = i.type === 'product' ? 'View Product' : 'Visit Website';
+  const label = i.type === 'product' ? 'View Product' : i.type === 'video' ? 'Watch Video' : 'Visit Website';
   return `<article class="icard">
-    <div class="ph"><img src="${IMG(i.image || cat.image)}" alt="" width="800" height="450" loading="lazy"><span class="badge">${i.type === 'product' ? 'Product' : 'Website'}</span><span class="host">${esc(new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
+    <div class="ph"><img src="${IMG(i.image || cat.image)}" alt="" width="800" height="450" loading="lazy"><span class="badge">${i.type === 'product' ? 'Product' : i.type === 'video' ? 'Video' : 'Website'}</span><span class="host">${esc(i.type === 'video' ? 'YouTube video' : new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
     <div class="bd"><h3>${esc(i.name)}</h3><p>${esc(i.description)}</p>
     ${ctx ? '' : `<span class="path">${esc(mas.name)} &rsaquo; ${esc(cat.name)}</span>`}
     <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}<span class="sr"> ${esc(i.name)} (opens in a new tab)</span></a></div></article>`;
@@ -115,6 +117,12 @@ function viewSearch(q) {
     ${its.length ? `<div class="s-block"><h2 class="h-sec">Websites and products</h2><p class="count">${its.length} ${its.length === 1 ? 'result' : 'results'}</p><div class="igrid">${its.map(i => itemCard(i)).join('')}</div></div>` : ''}
   </div>` };
 }
+function viewPage(slug) {
+  let html = pageHtml[slug].replace(/href="contact\.html"/g, 'href="/contact" data-link');
+  const email = (cfg.contactEmail || '').trim();
+  html = html.replace(/\[Insert official contact email address\]/, email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : 'coming soon');
+  return { title: `${PAGES[slug]} | ${SITE}`, html: `<div class="wrap page"><div class="prose">${crumbs([['Home', '/'], [PAGES[slug]]])}${html}</div></div>` };
+}
 function viewNotFound() {
   return { title: `Page not found | ${SITE}`, html: `<div class="wrap nf"><h1>We could not find that page</h1><p>It may have moved. <a class="btn-ghost" href="/" data-link style="margin-top:14px">Back to home ${arrow}</a></p></div>` };
 }
@@ -124,6 +132,7 @@ function resolve(url) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   const seg = p.split('/').filter(Boolean);
   if (p === '/') return viewHome();
+  if (seg.length === 1 && PAGES[seg[0]]) return viewPage(seg[0]);
   if (seg[0] === 'search') return viewSearch(url.searchParams.get('q') || '');
   if (seg[0] === 'm' && seg[1] && mBySlug[seg[1]]) {
     const m = mBySlug[seg[1]];

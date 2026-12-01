@@ -204,7 +204,8 @@
    ]
   ],
   "active": true,
-  "note": "Deryck's link was a Facebook post by Adobe Firefly pointing to firefly.adobe.com; we link the site directly. Owner to confirm. Needs its own picture (s21_adobe_firefly)."
+  "note": "Deryck's link was a Facebook post by Adobe Firefly pointing to firefly.adobe.com; we link the site directly. Owner to confirm. Needs its own picture (s21_adobe_firefly).",
+  "image": "s21_adobe_firefly.webp"
  },
  {
   "id": "I14",
@@ -333,5 +334,62 @@
   ],
   "active": true,
   "image": "s20_youtube.webp"
+ },
+ {
+  "id": "I22",
+  "name": "AI Rap Music Video Made in a Studio",
+  "url": "https://www.youtube.com/watch?v=5-6Nm5y_hPA",
+  "type": "video",
+  "description": "A rap music video set in a recording studio and made with AI, shared by OpenArt.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "https://i.ytimg.com/vi/5-6Nm5y_hPA/hqdefault.jpg"
+ },
+ {
+  "id": "I23",
+  "name": "OiiOii: Turn One Song Into a Full Music Video",
+  "url": "https://www.youtube.com/watch?v=eiVHEg-Jjjk",
+  "type": "video",
+  "description": "A tutorial showing how an AI video generator turns a single song into a complete music video.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "https://i.ytimg.com/vi/eiVHEg-Jjjk/hqdefault.jpg"
+ },
+ {
+  "id": "I24",
+  "name": "Create a Music Video From One Photo",
+  "url": "https://www.youtube.com/watch?v=3B7YkX7Pmk8",
+  "type": "video",
+  "description": "A short demo of making a music video from a single photo, using your own face and voice.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "https://i.ytimg.com/vi/3B7YkX7Pmk8/hqdefault.jpg"
  }
 ]
