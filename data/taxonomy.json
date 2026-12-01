@@ -1,0 +1,615 @@
+{
+ "masters": [
+  {
+   "id": "M01",
+   "name": "AI",
+   "slug": "ai"
+  },
+  {
+   "id": "M02",
+   "name": "Lifestyle",
+   "slug": "lifestyle"
+  },
+  {
+   "id": "M03",
+   "name": "Entertainment",
+   "slug": "entertainment"
+  },
+  {
+   "id": "M04",
+   "name": "Products",
+   "slug": "products"
+  },
+  {
+   "id": "M05",
+   "name": "Discovery",
+   "slug": "discovery"
+  }
+ ],
+ "categories": [
+  {
+   "id": "C01",
+   "name": "AI Assistants",
+   "slug": "ai-assistants",
+   "primaryMaster": "M01",
+   "image": "assets/cats/01_ai_assistants.webp"
+  },
+  {
+   "id": "C02",
+   "name": "Art & Design",
+   "slug": "art-and-design",
+   "primaryMaster": "M01",
+   "image": "assets/cats/02_art_design.webp"
+  },
+  {
+   "id": "C03",
+   "name": "Music & Audio",
+   "slug": "music-and-audio",
+   "primaryMaster": "M01",
+   "image": "assets/cats/03_music_audio.webp"
+  },
+  {
+   "id": "C04",
+   "name": "Photos & Videos",
+   "slug": "photos-and-videos",
+   "primaryMaster": "M01",
+   "image": "assets/cats/04_photos_videos.webp"
+  },
+  {
+   "id": "C05",
+   "name": "Apps & Software",
+   "slug": "apps-and-software",
+   "primaryMaster": "M01",
+   "image": "assets/cats/05_apps_software.webp"
+  },
+  {
+   "id": "C06",
+   "name": "Useful Tools",
+   "slug": "useful-tools",
+   "primaryMaster": "M01",
+   "image": "assets/cats/06_useful_tools.webp"
+  },
+  {
+   "id": "C07",
+   "name": "Communication",
+   "slug": "communication",
+   "primaryMaster": "M01",
+   "image": "assets/cats/07_communication.webp"
+  },
+  {
+   "id": "C08",
+   "name": "Health & Fitness",
+   "slug": "health-and-fitness",
+   "primaryMaster": "M02",
+   "image": "assets/cats/08_health_fitness.webp"
+  },
+  {
+   "id": "C09",
+   "name": "Fashion & Beauty",
+   "slug": "fashion-and-beauty",
+   "primaryMaster": "M02",
+   "image": "assets/cats/09_fashion_beauty.webp"
+  },
+  {
+   "id": "C10",
+   "name": "Food & Cooking",
+   "slug": "food-and-cooking",
+   "primaryMaster": "M02",
+   "image": "assets/cats/10_food_cooking.webp"
+  },
+  {
+   "id": "C11",
+   "name": "Home & Garden",
+   "slug": "home-and-garden",
+   "primaryMaster": "M02",
+   "image": "assets/cats/11_home_garden.webp"
+  },
+  {
+   "id": "C12",
+   "name": "Education & Learning",
+   "slug": "education-and-learning",
+   "primaryMaster": "M02",
+   "image": "assets/cats/12_education_learning.webp"
+  },
+  {
+   "id": "C13",
+   "name": "Business & Money",
+   "slug": "business-and-money",
+   "primaryMaster": "M02",
+   "image": "assets/cats/13_business_money.webp"
+  },
+  {
+   "id": "C14",
+   "name": "People & Relationships",
+   "slug": "people-and-relationships",
+   "primaryMaster": "M02",
+   "image": "assets/cats/14_people_relationships.webp"
+  },
+  {
+   "id": "C15",
+   "name": "History & Culture",
+   "slug": "history-and-culture",
+   "primaryMaster": "M02",
+   "image": "assets/cats/15_history_culture.webp"
+  },
+  {
+   "id": "C16",
+   "name": "Games & Puzzles",
+   "slug": "games-and-puzzles",
+   "primaryMaster": "M03",
+   "image": "assets/cats/16_games_puzzles.webp"
+  },
+  {
+   "id": "C17",
+   "name": "Movies & Television",
+   "slug": "movies-and-television",
+   "primaryMaster": "M03",
+   "image": "assets/cats/17_movies_television.webp"
+  },
+  {
+   "id": "C18",
+   "name": "Humor & Comedy",
+   "slug": "humor-and-comedy",
+   "primaryMaster": "M03",
+   "image": "assets/cats/18_humor_comedy.webp"
+  },
+  {
+   "id": "C19",
+   "name": "Sports & Hobbies",
+   "slug": "sports-and-hobbies",
+   "primaryMaster": "M03",
+   "image": "assets/cats/19_sports_hobbies.webp"
+  },
+  {
+   "id": "C20",
+   "name": "Interactive Experiences",
+   "slug": "interactive-experiences",
+   "primaryMaster": "M03",
+   "image": "assets/cats/20_interactive_experiences.webp"
+  },
+  {
+   "id": "C21",
+   "name": "Weird & Wonderful",
+   "slug": "weird-and-wonderful",
+   "primaryMaster": "M03",
+   "image": "assets/cats/21_weird_wonderful.webp"
+  },
+  {
+   "id": "C22",
+   "name": "Gadgets & Electronics",
+   "slug": "gadgets-and-electronics",
+   "primaryMaster": "M04",
+   "image": "assets/cats/22_gadgets_electronics.webp"
+  },
+  {
+   "id": "C23",
+   "name": "Cool Inventions",
+   "slug": "cool-inventions",
+   "primaryMaster": "M04",
+   "image": "assets/cats/23_cool_inventions.webp"
+  },
+  {
+   "id": "C24",
+   "name": "Personal Products",
+   "slug": "personal-products",
+   "primaryMaster": "M04",
+   "image": "assets/cats/24_personal_products.webp"
+  },
+  {
+   "id": "C25",
+   "name": "Household Products",
+   "slug": "household-products",
+   "primaryMaster": "M04",
+   "image": "assets/cats/25_household_products.webp"
+  },
+  {
+   "id": "C26",
+   "name": "Travel & Virtual Tours",
+   "slug": "travel-and-virtual-tours",
+   "primaryMaster": "M05",
+   "image": "assets/cats/26_travel_virtual_tours.webp"
+  },
+  {
+   "id": "C27",
+   "name": "Nature & Wildlife",
+   "slug": "nature-and-wildlife",
+   "primaryMaster": "M05",
+   "image": "assets/cats/27_nature_wildlife.webp"
+  },
+  {
+   "id": "C28",
+   "name": "Science & Space",
+   "slug": "science-and-space",
+   "primaryMaster": "M05",
+   "image": "assets/cats/28_science_space.webp"
+  },
+  {
+   "id": "C29",
+   "name": "Live Cameras & Tracking",
+   "slug": "live-cameras-and-tracking",
+   "primaryMaster": "M05",
+   "image": "assets/cats/29_live_cameras_tracking.webp"
+  },
+  {
+   "id": "C30",
+   "name": "3D & Virtual Reality",
+   "slug": "3d-and-virtual-reality",
+   "primaryMaster": "M05",
+   "image": "assets/cats/30_3d_virtual_reality.webp"
+  }
+ ],
+ "mappings": [
+  {
+   "master": "M01",
+   "category": "C01",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C02",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C02",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C02",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C03",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C03",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C04",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C04",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C04",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C05",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C05",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C06",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C06",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M04",
+   "category": "C06",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C07",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C07",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C08",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M04",
+   "category": "C08",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C09",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M04",
+   "category": "C09",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C10",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M04",
+   "category": "C10",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C11",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M04",
+   "category": "C11",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C12",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C12",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M05",
+   "category": "C12",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C13",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C13",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C14",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C14",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M02",
+   "category": "C15",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C15",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C16",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C16",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C17",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C18",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C19",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C19",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M04",
+   "category": "C19",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C20",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C20",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M01",
+   "category": "C20",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C21",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C21",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M04",
+   "category": "C22",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C22",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M04",
+   "category": "C23",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C23",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M04",
+   "category": "C24",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M04",
+   "category": "C25",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M05",
+   "category": "C26",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C26",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M05",
+   "category": "C27",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C27",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M05",
+   "category": "C28",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M02",
+   "category": "C28",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M05",
+   "category": "C29",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M03",
+   "category": "C29",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M05",
+   "category": "C30",
+   "primary": true,
+   "active": true
+  },
+  {
+   "master": "M01",
+   "category": "C30",
+   "primary": false,
+   "active": false
+  },
+  {
+   "master": "M03",
+   "category": "C30",
+   "primary": false,
+   "active": false
+  }
+ ]
+}
