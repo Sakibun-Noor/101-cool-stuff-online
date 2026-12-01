@@ -88,8 +88,8 @@ main{outline:none;min-height:60vh}
 .p-head img.ic{width:clamp(70px,8vw,110px);height:auto;align-self:center;mix-blend-mode:multiply}
 .p-head h1{font-family:var(--serif);font-weight:800;font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.015em}
 .p-head p{margin-top:8px;color:var(--ink-soft);font-size:clamp(15px,1.3vw,18px);max-width:52ch}
-.lead{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/1;margin-bottom:26px;color:#fff;width:100%}
-.lead img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.lead{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:5/2;margin-bottom:26px;color:#fff;width:100%}
+.lead img{width:100%;height:100%;object-fit:cover;}
 .lead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,45,.7),rgba(10,20,45,.05) 65%)}
 .lead b{position:absolute;z-index:1;left:clamp(18px,3vw,40px);top:50%;transform:translateY(-50%);font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(26px,4vw,52px);line-height:1.02;max-width:11ch;text-shadow:0 2px 14px rgba(0,0,0,.4)}
 .h-sec{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.2vw,30px);margin:6px 0 16px}

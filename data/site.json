@@ -64,5 +64,35 @@
       ]
     }
   },
-  "contactEmail": ""
+  "contactEmail": "",
+  "focus": {
+    "01_ai_assistants.webp": 8,
+    "02_art_design.webp": 10,
+    "03_music_audio.webp": 45,
+    "04_photos_videos.webp": 35,
+    "13_business_money.webp": 10,
+    "14_people_relationships.webp": 25,
+    "17_movies_television.webp": 30,
+    "18_humor_comedy.webp": 8,
+    "20_interactive_experiences.webp": 16,
+    "21_weird_wonderful.webp": 45,
+    "27_nature_wildlife.webp": 40,
+    "28_science_space.webp": 40,
+    "m1_ai.webp": 8,
+    "m2_lifestyle.webp": 10,
+    "m3_entertainment.webp": 16,
+    "m4_products.webp": 50,
+    "m5_discovery.webp": 45,
+    "s02_character_ai.webp": 20,
+    "s03_talking_photo.webp": 12,
+    "s04_mozart_ai.webp": 40,
+    "s07_flow_music.webp": 16,
+    "s08_animated_drawings.webp": 20,
+    "s09_suno.webp": 10,
+    "s12_chatgpt.webp": 16,
+    "s14_foreversongs.webp": 22,
+    "s16_idomoo.webp": 14,
+    "s20_youtube.webp": 22,
+    "s21_adobe_firefly.webp": 40
+  }
 }
