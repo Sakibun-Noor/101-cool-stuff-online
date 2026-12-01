@@ -3,6 +3,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ICONS = { ai: 'AI_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
 const SITE = '101 Cool Stuff Online';
+const IMG = (file, size = 'md') => `/assets/img/${size}/${file}`;
 
 const [tax, cfg, itemsRaw] = await Promise.all(['taxonomy', 'site', 'items'].map(n => fetch(`/data/${n}.json`).then(r => r.json())));
 const masters = tax.masters;
@@ -31,14 +32,14 @@ function itemCard(i, ctx) {
   const cat = cById[pc], mas = mById[pm];
   const label = i.type === 'product' ? 'View Product' : 'Visit Website';
   return `<article class="icard">
-    <div class="ph"><img src="/${cat.image}" alt="" width="640" height="360" loading="lazy"><span class="badge">${i.type === 'product' ? 'Product' : 'Website'}</span><span class="host">${esc(new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
+    <div class="ph"><img src="${IMG(i.image || cat.image)}" alt="" width="800" height="450" loading="lazy"><span class="badge">${i.type === 'product' ? 'Product' : 'Website'}</span><span class="host">${esc(new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
     <div class="bd"><h3>${esc(i.name)}</h3><p>${esc(i.description)}</p>
     ${ctx ? '' : `<span class="path">${esc(mas.name)} &rsaquo; ${esc(cat.name)}</span>`}
     <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}<span class="sr"> ${esc(i.name)} (opens in a new tab)</span></a></div></article>`;
 }
 function catCard(m, c) {
   const n = countIn(m.id, c.id);
-  return `<a class="ccard" href="${hrefC(m, c)}" data-link><div class="ph"><img src="/${c.image}" alt="" width="640" height="360" loading="lazy"></div>
+  return `<a class="ccard" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" alt="" width="800" height="450" loading="lazy"></div>
     <div class="bd"><strong>${esc(c.name)}</strong>${n ? `<small>${n} ${n === 1 ? 'pick' : 'picks'}</small>` : ''}</div></a>`;
 }
 
@@ -46,15 +47,15 @@ function catCard(m, c) {
 function viewHome() {
   const sections = masters.map(m => {
     const mc = cfg.masters[m.slug];
-    const feat = cById[mc.feature.category];
+    const feat = mc.feature.image;
     const tiles = mc.featured.map(id => cById[id]).filter(c => validPair(m.id, c.id) || true).map(c => `
-      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="/${c.image}" alt="" width="640" height="360" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
+      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" alt="" width="800" height="450" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
       <div class="m-head"><img src="/assets/icons/${ICONS[m.slug]}.jpg" alt="" width="400" height="300">
         <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
         <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
       <div class="m-grid">
-        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="/${feat.image}" alt="" width="640" height="360" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
+        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" alt="" width="800" height="450" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
         ${tiles}</div></section>`;
   }).join('');
   return { title: SITE, h1: null, html: `
@@ -69,12 +70,12 @@ function viewHome() {
 }
 
 function viewMaster(m) {
-  const mc = cfg.masters[m.slug], feat = cById[mc.feature.category], cats = catsOf(m.id);
+  const mc = cfg.masters[m.slug], feat = mc.feature.image, cats = catsOf(m.id);
   const total = items.filter(i => i.placements.some(([x]) => x === m.id)).length;
   return { title: `${m.name} | ${SITE}`, html: `<div class="wrap page">
     ${crumbs([['Home', '/'], [m.name]])}
     <div class="p-head"><img class="ic" src="/assets/icons/${ICONS[m.slug]}.jpg" alt="" width="400" height="300"><div><h1>${esc(m.name)}</h1><p>${esc(mc.intro)}</p></div></div>
-    <div class="lead"><img src="/${feat.image}" alt="" width="640" height="360"><b>${esc(mc.feature.headline)}</b></div>
+    <div class="lead"><img src="${IMG(feat, 'lg')}" alt="" width="1920" height="1080"><b>${esc(mc.feature.headline)}</b></div>
     <h2 class="h-sec">All ${esc(m.name)} categories</h2>
     ${total ? `<p class="count">${total} ${total === 1 ? 'pick' : 'picks'} so far in ${esc(m.name)}. More are on the way.</p>` : ''}
     <div class="cgrid">${cats.map(c => catCard(m, c)).join('')}</div></div>` };
@@ -85,9 +86,9 @@ function viewCategory(m, c) {
   const sibs = catsOf(m.id);
   return { title: `${c.name} - ${m.name} | ${SITE}`, html: `<div class="wrap page">
     ${crumbs([['Home', '/'], [m.name, hrefM(m)], [c.name]])}
-    <div class="lead" style="aspect-ratio:21/6"><img src="/${c.image}" alt="" width="640" height="360"><b>${esc(c.name)}</b></div>
+    <div class="lead"><img src="${IMG(c.image, 'lg')}" alt="" width="1920" height="1080"><b>${esc(c.name)}</b></div>
     <h1 class="sr">${esc(c.name)}</h1>
-    <nav aria-label="More in ${esc(m.name)}"><div class="chips">${sibs.map(s => `<a class="chip" href="${hrefC(m, s)}" data-link ${s.id === c.id ? 'aria-current="page"' : ''}><img src="/${s.image}" alt="" width="34" height="20">${esc(s.name)}</a>`).join('')}</div></nav>
+    <nav aria-label="More in ${esc(m.name)}"><div class="chips">${sibs.map(s => `<a class="chip" href="${hrefC(m, s)}" data-link ${s.id === c.id ? 'aria-current="page"' : ''}><img src="${IMG(s.image)}" alt="" width="34" height="20">${esc(s.name)}</a>`).join('')}</div></nav>
     ${list.length ? `<p class="count">${list.length} ${list.length === 1 ? 'pick' : 'picks'}</p><div class="igrid">${list.map(i => itemCard(i, [m.id, c.id])).join('')}</div>`
       : `<div class="empty"><strong>Nothing here yet</strong>We are still collecting the best of ${esc(c.name)}. Try another category above.</div>`}
   </div>` };

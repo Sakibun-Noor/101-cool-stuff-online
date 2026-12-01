@@ -11,11 +11,11 @@ function rows(n) {
     })).slice(1);
 }
 const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const files = fs.readdirSync(new URL('../assets/cats/', import.meta.url)).filter(f => f.endsWith('.webp')).sort();
+const files = fs.readdirSync(new URL('../assets/img/md/', import.meta.url)).filter(f => /^[0-9][0-9]_/.test(f)).sort();
 const masters = rows(3).map(([id, name]) => ({ id, name, slug: slug(name) }));
 const mById = Object.fromEntries(masters.map(m => [m.name, m]));
 const categories = rows(1).map(([id, primary, name], i) => ({
-  id, name, slug: slug(name), primaryMaster: mById[primary].id, image: 'assets/cats/' + files[i]
+  id, name, slug: slug(name), primaryMaster: mById[primary].id, image: files[i]
 }));
 const mappings = rows(2).map(([cid, , master, type]) => ({
   master: mById[master].id, category: cid, primary: type === 'Primary',

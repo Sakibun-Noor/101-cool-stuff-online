@@ -1,10 +1,67 @@
 {
-  "activatedMappings": ["M03:C03"],
+  "activatedMappings": [
+    "M03:C03"
+  ],
   "masters": {
-    "ai":            { "intro": "Powerful tools to create, write, design and do more.",          "feature": { "headline": "Create with AI",          "category": "C01" }, "featured": ["C02","C03","C04"] },
-    "lifestyle":     { "intro": "Ideas and tools for a healthier, happier and easier life.",      "feature": { "headline": "Live a Better Life",      "category": "C08" }, "featured": ["C08","C10","C11"] },
-    "entertainment": { "intro": "Fun, games and amazing things to watch, play and explore.",      "feature": { "headline": "A World of Entertainment","category": "C17" }, "featured": ["C16","C17","C18"] },
-    "products":      { "intro": "The coolest gadgets, gear and everyday products.",               "feature": { "headline": "Discover Cool Products",  "category": "C22" }, "featured": ["C22","C23","C25"] },
-    "discovery":     { "intro": "Explore the world, nature, history, science and beyond.",        "feature": { "headline": "Explore the World",       "category": "C26" }, "featured": ["C26","C27","C28"] }
+    "ai": {
+      "intro": "Powerful tools to create, write, design and do more.",
+      "feature": {
+        "headline": "Create with AI",
+        "image": "m1_ai.webp"
+      },
+      "featured": [
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    "lifestyle": {
+      "intro": "Ideas and tools for a healthier, happier and easier life.",
+      "feature": {
+        "headline": "Live a Better Life",
+        "image": "m2_lifestyle.webp"
+      },
+      "featured": [
+        "C08",
+        "C10",
+        "C11"
+      ]
+    },
+    "entertainment": {
+      "intro": "Fun, games and amazing things to watch, play and explore.",
+      "feature": {
+        "headline": "A World of Entertainment",
+        "image": "m3_entertainment.webp"
+      },
+      "featured": [
+        "C16",
+        "C17",
+        "C18"
+      ]
+    },
+    "products": {
+      "intro": "The coolest gadgets, gear and everyday products.",
+      "feature": {
+        "headline": "Discover Cool Products",
+        "image": "m4_products.webp"
+      },
+      "featured": [
+        "C22",
+        "C23",
+        "C25"
+      ]
+    },
+    "discovery": {
+      "intro": "Explore the world, nature, history, science and beyond.",
+      "feature": {
+        "headline": "Explore the World",
+        "image": "m5_discovery.webp"
+      },
+      "featured": [
+        "C26",
+        "C27",
+        "C28"
+      ]
+    }
   }
 }

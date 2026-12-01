@@ -1,23 +1,332 @@
 [
- {"id":"I01","name":"Blob Opera","url":"https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw","type":"website","description":"Drag four colourful blobs up and down and they sing opera together. A Google Arts & Culture experiment that turns anyone into a choir conductor.","placements":[["M01","C03"],["M03","C20"]],"active":true},
- {"id":"I02","name":"Character.AI","url":"https://character.ai","type":"website","description":"Chat with AI characters, from historical figures to fictional favourites, or create your own and talk with it.","placements":[["M01","C01"]],"active":true},
- {"id":"I03","name":"Magic Hour Talking Photo","url":"https://magichour.ai/products/talking-photo","type":"website","description":"Upload a photo and make the face in it talk. Add your own words and watch a still picture come to life.","placements":[["M01","C04"]],"active":true},
- {"id":"I04","name":"Mozart AI","url":"https://mozartai.com/","type":"website","description":"Create music with AI, even if you cannot play an instrument. Describe what you want and get a song.","placements":[["M01","C03"]],"active":true},
- {"id":"I05","name":"myNoise","url":"https://mynoise.net","type":"website","description":"Free soundscapes you can shape yourself. Slide the equalizer to mix rain, waves, cafes and more for focus, sleep or calm.","placements":[["M03","C03"]],"active":true},
- {"id":"I06","name":"Radio Garden","url":"https://radio.garden","type":"website","description":"Spin a 3D globe and tune in to live radio stations from cities around the world.","placements":[["M03","C03"],["M05","C26"]],"active":true},
- {"id":"I07","name":"Google Flow Music","url":"https://www.flowmusic.app/","type":"website","description":"Make songs by chatting with an AI music producer. Describe the song you imagine and it writes and sings it.","placements":[["M01","C03"]],"active":true},
- {"id":"I08","name":"Animated Drawings","url":"https://sketch.metademolab.com","type":"website","description":"Upload a child's drawing of a person or character and watch it walk, jump and dance.","placements":[["M01","C02"]],"active":true},
- {"id":"I09","name":"Suno","url":"https://suno.com","type":"website","description":"Type a few words about the song you want and AI writes the lyrics, music and vocals.","placements":[["M01","C03"]],"active":true},
- {"id":"I10","name":"AirPano","url":"https://www.airpano.com","type":"website","description":"Breathtaking 360-degree aerial panoramas and videos of places around the world.","placements":[["M05","C26"],["M05","C30"]],"active":true},
- {"id":"I11","name":"Portable Car Jump Starters","url":"https://www.amazon.com/s?k=portable+car+jump+starter","type":"product","description":"Pocket-sized batteries that restart a flat car without a second vehicle. Browse them on Amazon.","placements":[["M04","C22"]],"active":true},
- {"id":"I12","name":"ChatGPT","url":"https://www.chatgpt.com","type":"website","description":"Ask questions, draft text, plan trips, get ideas or learn something new by chatting with an AI assistant.","placements":[["M01","C01"]],"active":true},
- {"id":"I13","name":"Shared Facebook post","url":"https://www.facebook.com/share/p/1CiQEX21eg/","type":"website","description":"","placements":[],"active":false,"note":"Owner has not said what this post is. Not published until identified."},
- {"id":"I14","name":"FamilySearch","url":"https://www.familysearch.com","type":"website","description":"Build your family tree and search billions of historical records from around the world.","placements":[["M02","C14"],["M02","C15"]],"active":true},
- {"id":"I15","name":"ForeverSongs","url":"https://www.foreversongs.com","type":"website","description":"Custom songs written about the people and moments you love.","placements":[["M03","C03"]],"active":true},
- {"id":"I16","name":"Google Flights","url":"https://www.google.com/travel/flights","type":"website","description":"Compare flights, see prices across dates and explore where you can fly.","placements":[["M05","C26"]],"active":true},
- {"id":"I17","name":"Idomoo","url":"https://www.idomoo.com","type":"website","description":"Turn data into personalised videos, where every viewer sees a video made just for them.","placements":[["M01","C04"]],"active":true},
- {"id":"I18","name":"MyHeritage","url":"https://www.myheritage.com/","type":"website","description":"Discover your family history with family trees, historical records and photo tools.","placements":[["M02","C14"],["M02","C15"]],"active":true},
- {"id":"I19","name":"TruePeopleSearch","url":"https://www.truepeoplesearch.com","type":"website","description":"Look up public records for a person or address in the United States.","placements":[["M02","C14"]],"active":true},
- {"id":"I20","name":"Worldometers","url":"https://www.worldometers.info","type":"website","description":"Live counters for world population, births, energy and much more.","placements":[["M05","C28"]],"active":true},
- {"id":"I21","name":"YouTube","url":"https://www.youtube.com","type":"website","description":"Watch videos on any topic, from music and comedy to tutorials and documentaries.","placements":[["M03","C17"]],"active":true}
+ {
+  "id": "I01",
+  "name": "Blob Opera",
+  "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw",
+  "type": "website",
+  "description": "Drag four colourful blobs up and down and they sing opera together. A Google Arts & Culture experiment that turns anyone into a choir conductor.",
+  "placements": [
+   [
+    "M01",
+    "C03"
+   ],
+   [
+    "M03",
+    "C20"
+   ]
+  ],
+  "active": true,
+  "image": "s01_blob_opera.webp"
+ },
+ {
+  "id": "I02",
+  "name": "Character.AI",
+  "url": "https://character.ai",
+  "type": "website",
+  "description": "Chat with AI characters, from historical figures to fictional favourites, or create your own and talk with it.",
+  "placements": [
+   [
+    "M01",
+    "C01"
+   ]
+  ],
+  "active": true,
+  "image": "s02_character_ai.webp"
+ },
+ {
+  "id": "I03",
+  "name": "Magic Hour Talking Photo",
+  "url": "https://magichour.ai/products/talking-photo",
+  "type": "website",
+  "description": "Upload a photo and make the face in it talk. Add your own words and watch a still picture come to life.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true,
+  "image": "s03_talking_photo.webp"
+ },
+ {
+  "id": "I04",
+  "name": "Mozart AI",
+  "url": "https://mozartai.com/",
+  "type": "website",
+  "description": "Create music with AI, even if you cannot play an instrument. Describe what you want and get a song.",
+  "placements": [
+   [
+    "M01",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s04_mozart_ai.webp"
+ },
+ {
+  "id": "I05",
+  "name": "myNoise",
+  "url": "https://mynoise.net",
+  "type": "website",
+  "description": "Free soundscapes you can shape yourself. Slide the equalizer to mix rain, waves, cafes and more for focus, sleep or calm.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s05_mynoise.webp"
+ },
+ {
+  "id": "I06",
+  "name": "Radio Garden",
+  "url": "https://radio.garden",
+  "type": "website",
+  "description": "Spin a 3D globe and tune in to live radio stations from cities around the world.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ],
+   [
+    "M05",
+    "C26"
+   ]
+  ],
+  "active": true,
+  "image": "s06_radio_garden.webp"
+ },
+ {
+  "id": "I07",
+  "name": "Google Flow Music",
+  "url": "https://www.flowmusic.app/",
+  "type": "website",
+  "description": "Make songs by chatting with an AI music producer. Describe the song you imagine and it writes and sings it.",
+  "placements": [
+   [
+    "M01",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s07_flow_music.webp"
+ },
+ {
+  "id": "I08",
+  "name": "Animated Drawings",
+  "url": "https://sketch.metademolab.com",
+  "type": "website",
+  "description": "Upload a child's drawing of a person or character and watch it walk, jump and dance.",
+  "placements": [
+   [
+    "M01",
+    "C02"
+   ]
+  ],
+  "active": true,
+  "image": "s08_animated_drawings.webp"
+ },
+ {
+  "id": "I09",
+  "name": "Suno",
+  "url": "https://suno.com",
+  "type": "website",
+  "description": "Type a few words about the song you want and AI writes the lyrics, music and vocals.",
+  "placements": [
+   [
+    "M01",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s09_suno.webp"
+ },
+ {
+  "id": "I10",
+  "name": "AirPano",
+  "url": "https://www.airpano.com",
+  "type": "website",
+  "description": "Breathtaking 360-degree aerial panoramas and videos of places around the world.",
+  "placements": [
+   [
+    "M05",
+    "C26"
+   ],
+   [
+    "M05",
+    "C30"
+   ]
+  ],
+  "active": true,
+  "image": "s10_airpano.webp"
+ },
+ {
+  "id": "I11",
+  "name": "Portable Car Jump Starters",
+  "url": "https://www.amazon.com/s?k=portable+car+jump+starter",
+  "type": "product",
+  "description": "Pocket-sized batteries that restart a flat car without a second vehicle. Browse them on Amazon.",
+  "placements": [
+   [
+    "M04",
+    "C22"
+   ]
+  ],
+  "active": true,
+  "image": "s11_car_jump_starter.webp"
+ },
+ {
+  "id": "I12",
+  "name": "ChatGPT",
+  "url": "https://www.chatgpt.com",
+  "type": "website",
+  "description": "Ask questions, draft text, plan trips, get ideas or learn something new by chatting with an AI assistant.",
+  "placements": [
+   [
+    "M01",
+    "C01"
+   ]
+  ],
+  "active": true,
+  "image": "s12_chatgpt.webp"
+ },
+ {
+  "id": "I13",
+  "name": "Shared Facebook post",
+  "url": "https://www.facebook.com/share/p/1CiQEX21eg/",
+  "type": "website",
+  "description": "",
+  "placements": [],
+  "active": false,
+  "note": "Owner has not said what this post is. Not published until identified."
+ },
+ {
+  "id": "I14",
+  "name": "FamilySearch",
+  "url": "https://www.familysearch.com",
+  "type": "website",
+  "description": "Build your family tree and search billions of historical records from around the world.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
+   ]
+  ],
+  "active": true,
+  "image": "s13_familysearch.webp"
+ },
+ {
+  "id": "I15",
+  "name": "ForeverSongs",
+  "url": "https://www.foreversongs.com",
+  "type": "website",
+  "description": "Custom songs written about the people and moments you love.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s14_foreversongs.webp"
+ },
+ {
+  "id": "I16",
+  "name": "Google Flights",
+  "url": "https://www.google.com/travel/flights",
+  "type": "website",
+  "description": "Compare flights, see prices across dates and explore where you can fly.",
+  "placements": [
+   [
+    "M05",
+    "C26"
+   ]
+  ],
+  "active": true,
+  "image": "s15_google_flights.webp"
+ },
+ {
+  "id": "I17",
+  "name": "Idomoo",
+  "url": "https://www.idomoo.com",
+  "type": "website",
+  "description": "Turn data into personalised videos, where every viewer sees a video made just for them.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true,
+  "image": "s16_idomoo.webp"
+ },
+ {
+  "id": "I18",
+  "name": "MyHeritage",
+  "url": "https://www.myheritage.com/",
+  "type": "website",
+  "description": "Discover your family history with family trees, historical records and photo tools.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
+   ]
+  ],
+  "active": true,
+  "image": "s17_myheritage.webp"
+ },
+ {
+  "id": "I19",
+  "name": "TruePeopleSearch",
+  "url": "https://www.truepeoplesearch.com",
+  "type": "website",
+  "description": "Look up public records for a person or address in the United States.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ]
+  ],
+  "active": true,
+  "image": "s18_truepeoplesearch.webp"
+ },
+ {
+  "id": "I20",
+  "name": "Worldometers",
+  "url": "https://www.worldometers.info",
+  "type": "website",
+  "description": "Live counters for world population, births, energy and much more.",
+  "placements": [
+   [
+    "M05",
+    "C28"
+   ]
+  ],
+  "active": true,
+  "image": "s19_worldometers.webp"
+ },
+ {
+  "id": "I21",
+  "name": "YouTube",
+  "url": "https://www.youtube.com",
+  "type": "website",
+  "description": "Watch videos on any topic, from music and comedy to tutorials and documentaries.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "s20_youtube.webp"
+ }
 ]
