@@ -337,10 +337,10 @@
  },
  {
   "id": "I22",
-  "name": "AI Rap Music Video Made in a Studio",
-  "url": "https://www.youtube.com/watch?v=5-6Nm5y_hPA",
-  "type": "video",
-  "description": "A rap music video set in a recording studio and made with AI, shared by OpenArt.",
+  "name": "OpenArt Music Video Maker",
+  "url": "https://openart.ai/features/ai-music-video-generator/",
+  "type": "website",
+  "description": "Upload a song and AI builds a music video that cuts to the beat. You can also start from a text idea and choose the look.",
   "placements": [
    [
     "M01",
@@ -351,15 +351,14 @@
     "C17"
    ]
   ],
-  "active": true,
-  "image": "https://i.ytimg.com/vi/5-6Nm5y_hPA/hqdefault.jpg"
+  "active": true
  },
  {
   "id": "I23",
-  "name": "OiiOii: Turn One Song Into a Full Music Video",
-  "url": "https://www.youtube.com/watch?v=eiVHEg-Jjjk",
-  "type": "video",
-  "description": "A tutorial showing how an AI video generator turns a single song into a complete music video.",
+  "name": "OiiOii Music Video Creator",
+  "url": "https://www.oiioii.ai/",
+  "type": "website",
+  "description": "Turn a whole song into a complete music video. The AI reads the music and lyrics and builds the story for you.",
   "placements": [
    [
     "M01",
@@ -370,8 +369,7 @@
     "C17"
    ]
   ],
-  "active": true,
-  "image": "https://i.ytimg.com/vi/eiVHEg-Jjjk/hqdefault.jpg"
+  "active": true
  },
  {
   "id": "I24",
@@ -389,7 +387,8 @@
     "C17"
    ]
   ],
-  "active": true,
-  "image": "https://i.ytimg.com/vi/3B7YkX7Pmk8/hqdefault.jpg"
+  "active": false,
+  "image": "https://i.ytimg.com/vi/3B7YkX7Pmk8/hqdefault.jpg",
+  "note": "Was a YouTube demo of Mozart AI. Mozart AI is already listed as I04, so this is dropped."
  }
 ]
