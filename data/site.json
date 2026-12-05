@@ -1,6 +1,8 @@
 {
   "activatedMappings": [
-    "M03:C03"
+    "M03:C03",
+    "M02:C07",
+    "M02:C06"
   ],
   "masters": {
     "ai": {

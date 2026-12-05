@@ -17,7 +17,10 @@ const cBySlug = Object.fromEntries(tax.categories.map(c => [c.slug, c]));
 const activated = new Set(cfg.activatedMappings);
 const activeMaps = tax.mappings.filter(x => x.active || activated.has(`${x.master}:${x.category}`));
 const items = itemsRaw.filter(i => i.active);
-const catsOf = mid => activeMaps.filter(x => x.master === mid).map(x => cById[x.category]);
+// A master lists its own (primary) categories first, in workbook order, then any extra categories switched on for it.
+const catsOf = mid => activeMaps.filter(x => x.master === mid)
+  .sort((a, b) => (b.primary - a.primary) || a.category.localeCompare(b.category))
+  .map(x => cById[x.category]);
 const validPair = (mid, cid) => activeMaps.some(x => x.master === mid && x.category === cid);
 const itemsIn = (mid, cid) => items.filter(i => i.placements.some(([m, c]) => m === mid && c === cid));
 const countIn = (mid, cid) => itemsIn(mid, cid).length;

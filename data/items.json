@@ -392,5 +392,289 @@
   "active": false,
   "image": "https://i.ytimg.com/vi/3B7YkX7Pmk8/hqdefault.jpg",
   "note": "Was a YouTube demo of Mozart AI. Mozart AI is already listed as I04, so this is dropped."
+ },
+ {
+  "id": "I25",
+  "name": "Instagram",
+  "url": "https://www.instagram.com/",
+  "type": "website",
+  "description": "Share photos, short videos and stories with friends, family and creators around the world.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I26",
+  "name": "TikTok",
+  "url": "https://www.tiktok.com/",
+  "type": "website",
+  "description": "Watch and share short videos on any topic, from comedy and music to cooking and DIY.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I27",
+  "name": "Zoom",
+  "url": "https://www.zoom.com/",
+  "type": "website",
+  "description": "Hold video meetings and calls with friends, family or coworkers.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I28",
+  "name": "AVG Cleaner",
+  "url": "https://www.avg.com/en-us/avg-memory-cleaner",
+  "type": "website",
+  "description": "A tool from AVG that helps free up memory and space so a slow computer can run better.",
+  "placements": [
+   [
+    "M02",
+    "C06"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I29",
+  "name": "Microsoft Teams",
+  "url": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
+  "type": "website",
+  "description": "Chat, meet and share files with your team, class or family in one place.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I30",
+  "name": "Snapchat",
+  "url": "https://www.snapchat.com/",
+  "type": "website",
+  "description": "Share photos and short videos with friends and chat using fun camera filters.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I31",
+  "name": "Picsart Photo & Video Editor",
+  "url": "https://picsart.com/",
+  "type": "website",
+  "description": "Edit photos and videos with filters, effects and easy design tools.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I32",
+  "name": "Facebook Marketplace",
+  "url": "https://www.facebook.com/marketplace/",
+  "type": "website",
+  "description": "Buy and sell items with people in your local area.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I33",
+  "name": "Pluto TV",
+  "url": "https://pluto.tv/",
+  "type": "website",
+  "description": "Stream live TV channels and on-demand movies and shows.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I34",
+  "name": "Tubi",
+  "url": "https://tubitv.com/",
+  "type": "website",
+  "description": "Stream movies and TV shows on demand.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I35",
+  "name": "Spotify",
+  "url": "https://www.spotify.com/",
+  "type": "website",
+  "description": "Listen to music, podcasts and playlists from artists around the world.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I36",
+  "name": "WhatsApp",
+  "url": "https://www.whatsapp.com/",
+  "type": "website",
+  "description": "Send messages, photos and voice notes, and make calls to friends and family.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I37",
+  "name": "Signal",
+  "url": "https://signal.org/",
+  "type": "website",
+  "description": "A private messaging app for texts, calls and photos, with end-to-end encryption.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I38",
+  "name": "craigslist",
+  "url": "https://www.craigslist.org/",
+  "type": "website",
+  "description": "Local classified ads for items for sale, jobs, housing and services.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I39",
+  "name": "eBay",
+  "url": "https://www.ebay.com/",
+  "type": "website",
+  "description": "Buy and sell new and used items through auctions and fixed-price listings.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I40",
+  "name": "Pinterest",
+  "url": "https://www.pinterest.com/",
+  "type": "website",
+  "description": "Find and save ideas for recipes, home projects, style and more.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I41",
+  "name": "Nextdoor",
+  "url": "https://nextdoor.com/",
+  "type": "website",
+  "description": "Connect with the neighbours around you to share local news, tips and help.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I42",
+  "name": "Google Flow",
+  "url": "https://labs.google/fx/tools/flow",
+  "type": "website",
+  "description": "Google's AI filmmaking tool that turns your written ideas into video scenes.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I43",
+  "name": "Amazon",
+  "url": "https://www.amazon.com/",
+  "type": "website",
+  "description": "Shop for almost anything, from gadgets and home goods to books and groceries.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true
+ },
+ {
+  "id": "I44",
+  "name": "Ancestry",
+  "url": "https://www.ancestry.com/",
+  "type": "website",
+  "description": "Build a family tree and search historical records to discover your family story.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
+   ]
+  ],
+  "active": true
  }
 ]
