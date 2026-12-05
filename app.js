@@ -57,7 +57,7 @@ function viewHome() {
     const tiles = mc.featured.map(id => cById[id]).filter(c => validPair(m.id, c.id) || true).map(c => `
       <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="800" height="450" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
-      <div class="m-head"><img src="/assets/icons/${ICONS[m.slug]}.jpg" alt="" width="400" height="300">
+      <div class="m-head"><img src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300">
         <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
         <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
       <div class="m-grid">
@@ -80,7 +80,7 @@ function viewMaster(m) {
   const total = items.filter(i => i.placements.some(([x]) => x === m.id)).length;
   return { title: `${m.name} | ${SITE}`, html: `<div class="wrap page">
     ${crumbs([['Home', '/'], [m.name]])}
-    <div class="p-head"><img class="ic" src="/assets/icons/${ICONS[m.slug]}.jpg" alt="" width="400" height="300"><div><h1>${esc(m.name)}</h1><p>${esc(mc.intro)}</p></div></div>
+    <div class="p-head"><img class="ic" src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300"><div><h1>${esc(m.name)}</h1><p>${esc(mc.intro)}</p></div></div>
     <div class="lead"><img src="${IMG(feat, 'lg')}" style="${FOC(feat)}" alt="" width="1920" height="1080"><b>${esc(mc.feature.headline)}</b></div>
     <h2 class="h-sec">All ${esc(m.name)} categories</h2>
     ${total ? `<p class="count">${total} ${total === 1 ? 'pick' : 'picks'} so far in ${esc(m.name)}. More are on the way.</p>` : ''}
@@ -147,7 +147,7 @@ function resolve(url) {
   return viewNotFound();
 }
 const main = $('#main'), live = $('#live'), nav = $('#masters');
-nav.innerHTML = masters.map(m => `<a class="m-tab" href="${hrefM(m)}" data-link><img src="/assets/icons/${ICONS[m.slug]}.jpg" alt="" width="400" height="300"><span>${esc(m.name)}</span></a>`).join('');
+nav.innerHTML = masters.map(m => `<a class="m-tab" href="${hrefM(m)}" data-link><img src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300"><span>${esc(m.name)}</span></a>`).join('');
 
 function render(first) {
   const url = new URL(location.href);
