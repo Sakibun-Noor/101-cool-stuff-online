@@ -1,167 +1,37 @@
 [
  {
-  "id": "I13",
-  "name": "Adobe Firefly",
-  "url": "https://firefly.adobe.com",
+  "id": "I01",
+  "name": "Blob Opera",
+  "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw",
   "type": "website",
-  "description": "Turn a few words into images with Adobe's AI creative studio. Adobe says free generations refresh daily.",
+  "description": "Drag four colourful blobs up and down and they sing opera together. A Google Arts & Culture experiment that turns anyone into a choir conductor.",
   "placements": [
    [
     "M01",
-    "S01"
+    "C03"
+   ],
+   [
+    "M03",
+    "C20"
    ]
   ],
   "active": true,
-  "note": "Deryck's link was a Facebook post by Adobe Firefly pointing to firefly.adobe.com; we link the site directly. Owner to confirm. Needs its own picture (s21_adobe_firefly).",
-  "image": "s21_adobe_firefly.webp"
+  "image": "s01_blob_opera.webp"
  },
  {
-  "id": "I101",
-  "name": "FaceApp",
-  "url": "https://www.faceapp.com",
+  "id": "I02",
+  "name": "Character.AI",
+  "url": "https://character.ai",
   "type": "website",
-  "description": "Edit selfies with AI. Try a new hairstyle, a smile, a different age or a fresh look in a few taps.",
+  "description": "Chat with AI characters, from historical figures to fictional favourites, or create your own and talk with it.",
   "placements": [
    [
     "M01",
-    "S01"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I22",
-  "name": "OpenArt",
-  "url": "https://openart.ai/",
-  "type": "website",
-  "description": "Upload a song and AI builds a music video that cuts to the beat. You can also start from a text idea and choose the look.",
-  "placements": [
-   [
-    "M01",
-    "S01"
+    "C01"
    ]
   ],
   "active": true,
-  "image": "s22_openart.webp"
- },
- {
-  "id": "I31",
-  "name": "Picsart Photo & Video Editor",
-  "url": "https://picsart.com",
-  "type": "website",
-  "description": "Edit photos and videos with filters, effects and easy design tools.",
-  "placements": [
-   [
-    "M01",
-    "S01"
-   ]
-  ],
-  "active": true,
-  "image": "n07_picsart.webp"
- },
- {
-  "id": "I07",
-  "name": "Google Flow Music",
-  "url": "https://www.flowmusic.app/",
-  "type": "website",
-  "description": "Make songs by chatting with an AI music producer. Describe the song you imagine and it writes and sings it.",
-  "placements": [
-   [
-    "M01",
-    "S02"
-   ]
-  ],
-  "active": true,
-  "image": "s07_flow_music.webp"
- },
- {
-  "id": "I04",
-  "name": "Mozart AI",
-  "url": "https://mozartai.com",
-  "type": "website",
-  "description": "Create music with AI, even if you cannot play an instrument. Describe what you want and get a song.",
-  "placements": [
-   [
-    "M01",
-    "S02"
-   ]
-  ],
-  "active": true,
-  "image": "s04_mozart_ai.webp"
- },
- {
-  "id": "I09",
-  "name": "Suno",
-  "url": "https://suno.com",
-  "type": "website",
-  "description": "Type a few words about the song you want and AI writes the lyrics, music and vocals.",
-  "placements": [
-   [
-    "M01",
-    "S02"
-   ]
-  ],
-  "active": true,
-  "image": "s09_suno.webp"
- },
- {
-  "id": "I08",
-  "name": "Animated Drawings",
-  "url": "https://sketch.metademolab.com",
-  "type": "website",
-  "description": "Upload a child's drawing of a person or character and watch it walk, jump and dance.",
-  "placements": [
-   [
-    "M01",
-    "S03"
-   ]
-  ],
-  "active": true,
-  "image": "s08_animated_drawings.webp"
- },
- {
-  "id": "I42",
-  "name": "Google Flow",
-  "url": "https://labs.google/fx/tools/flow",
-  "type": "website",
-  "description": "Google's AI filmmaking tool that turns your written ideas into video scenes.",
-  "placements": [
-   [
-    "M01",
-    "S03"
-   ]
-  ],
-  "active": true,
-  "image": "n18_google_flow.webp"
- },
- {
-  "id": "I17",
-  "name": "Idomoo",
-  "url": "https://www.idomoo.com",
-  "type": "website",
-  "description": "Turn data into personalised videos, where every viewer sees a video made just for them.",
-  "placements": [
-   [
-    "M01",
-    "S03"
-   ]
-  ],
-  "active": true,
-  "image": "s16_idomoo.webp"
- },
- {
-  "id": "I102",
-  "name": "Luma Dream Machine",
-  "url": "https://lumalabs.ai/dream-machine",
-  "type": "website",
-  "description": "Type a sentence or upload a picture and AI turns it into a short video clip.",
-  "placements": [
-   [
-    "M01",
-    "S03"
-   ]
-  ],
-  "active": true
+  "image": "s02_character_ai.webp"
  },
  {
   "id": "I03",
@@ -172,502 +42,26 @@
   "placements": [
    [
     "M01",
-    "S03"
+    "C04"
    ]
   ],
   "active": true,
   "image": "s03_talking_photo.webp"
  },
  {
-  "id": "I23",
-  "name": "OiiOii AI Music Video Generator",
-  "url": "https://www.oiioii.ai/en/music-video",
+  "id": "I04",
+  "name": "Mozart AI",
+  "url": "https://mozartai.com/",
   "type": "website",
-  "description": "Turn a whole song into a complete music video. The AI reads the music and lyrics and builds the story for you.",
+  "description": "Create music with AI, even if you cannot play an instrument. Describe what you want and get a song.",
   "placements": [
    [
     "M01",
-    "S03"
+    "C03"
    ]
   ],
   "active": true,
-  "image": "s23_oiioii.webp"
- },
- {
-  "id": "I02",
-  "name": "Character.AI",
-  "url": "https://character.ai",
-  "type": "website",
-  "description": "Chat with AI characters, from historical figures to fictional favourites, or create your own and talk with it.",
-  "placements": [
-   [
-    "M02",
-    "S04"
-   ],
-   [
-    "M01",
-    "S04"
-   ]
-  ],
-  "active": true,
-  "image": "s02_character_ai.webp"
- },
- {
-  "id": "I12",
-  "name": "ChatGPT",
-  "url": "https://chatgpt.com",
-  "type": "website",
-  "description": "Ask questions, draft text, plan trips, get ideas or learn something new by chatting with an AI assistant.",
-  "placements": [
-   [
-    "M02",
-    "S04"
-   ],
-   [
-    "M01",
-    "S04"
-   ]
-  ],
-  "active": true,
-  "image": "s12_chatgpt.webp"
- },
- {
-  "id": "I28",
-  "name": "AVG Cleaner",
-  "url": "https://www.avg.com/en-us/avg-memory-cleaner",
-  "type": "website",
-  "description": "A tool from AVG that helps free up memory and space so a slow computer can run better.",
-  "placements": [
-   [
-    "M02",
-    "S05"
-   ]
-  ],
-  "active": true,
-  "image": "n04_avg_cleaner.webp"
- },
- {
-  "id": "I103",
-  "name": "Bitwarden",
-  "url": "https://bitwarden.com",
-  "type": "website",
-  "description": "A free, trusted password manager. Keep every password safe in one place and fill them in automatically.",
-  "placements": [
-   [
-    "M02",
-    "S05"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I104",
-  "name": "Ninite",
-  "url": "https://ninite.com",
-  "type": "website",
-  "description": "Pick the free apps you want, download one installer and they all install at once, with no extra junk.",
-  "placements": [
-   [
-    "M02",
-    "S05"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I44",
-  "name": "Ancestry",
-  "url": "https://www.ancestry.com",
-  "type": "website",
-  "description": "Build a family tree and search historical records to discover your family story.",
-  "placements": [
-   [
-    "M03",
-    "S06"
-   ]
-  ],
-  "active": true,
-  "image": "n20_ancestry.webp"
- },
- {
-  "id": "I14",
-  "name": "FamilySearch",
-  "url": "https://www.familysearch.org",
-  "type": "website",
-  "description": "Build your family tree and search billions of historical records from around the world.",
-  "placements": [
-   [
-    "M03",
-    "S06"
-   ]
-  ],
-  "active": true,
-  "image": "s13_familysearch.webp"
- },
- {
-  "id": "I18",
-  "name": "MyHeritage",
-  "url": "https://www.myheritage.com",
-  "type": "website",
-  "description": "Discover your family history with family trees, historical records and photo tools.",
-  "placements": [
-   [
-    "M03",
-    "S06"
-   ]
-  ],
-  "active": true,
-  "image": "s17_myheritage.webp"
- },
- {
-  "id": "I29",
-  "name": "Microsoft Teams",
-  "url": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
-  "type": "website",
-  "description": "Chat, meet and share files with your team, class or family in one place.",
-  "placements": [
-   [
-    "M03",
-    "S07"
-   ]
-  ],
-  "active": true,
-  "image": "n05_microsoft_teams.webp"
- },
- {
-  "id": "I37",
-  "name": "Signal",
-  "url": "https://signal.org",
-  "type": "website",
-  "description": "A private messaging app for texts, calls and photos, with end-to-end encryption.",
-  "placements": [
-   [
-    "M03",
-    "S07"
-   ]
-  ],
-  "active": true,
-  "image": "n13_signal.webp"
- },
- {
-  "id": "I36",
-  "name": "WhatsApp",
-  "url": "https://www.whatsapp.com",
-  "type": "website",
-  "description": "Send messages, photos and voice notes, and make calls to friends and family.",
-  "placements": [
-   [
-    "M03",
-    "S07"
-   ]
-  ],
-  "active": true,
-  "image": "n12_whatsapp.webp"
- },
- {
-  "id": "I27",
-  "name": "Zoom",
-  "url": "https://zoom.us",
-  "type": "website",
-  "description": "Hold video meetings and calls with friends, family or coworkers.",
-  "placements": [
-   [
-    "M03",
-    "S07"
-   ]
-  ],
-  "active": true,
-  "image": "n03_zoom.webp"
- },
- {
-  "id": "I105",
-  "name": "Armchair Lawyers",
-  "url": "https://www.ArmchairLawyers.com",
-  "type": "website",
-  "description": "Plain-English answers to everyday legal questions, so you know where you stand before you call a lawyer.",
-  "placements": [
-   [
-    "M03",
-    "S08"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I106",
-  "name": "Avvo",
-  "url": "https://avvo.com",
-  "type": "website",
-  "description": "Ask legal questions for free and read answers from lawyers. You can also look up and compare attorneys near you.",
-  "placements": [
-   [
-    "M03",
-    "S08"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I107",
-  "name": "FindLaw",
-  "url": "https://www.findlaw.com",
-  "type": "website",
-  "description": "Easy guides to everyday laws and rights, plus a directory to find a lawyer near you.",
-  "placements": [
-   [
-    "M03",
-    "S08"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I108",
-  "name": "Martindale-Hubbell",
-  "url": "https://www.martindale.com",
-  "type": "website",
-  "description": "A long-trusted directory of lawyers and law firms, with ratings and reviews to help you choose.",
-  "placements": [
-   [
-    "M03",
-    "S08"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I109",
-  "name": "HelpGuide",
-  "url": "https://www.HelpGuide.org",
-  "type": "website",
-  "description": "Clear, caring, expert-reviewed advice on mental health, stress, relationships and healthy living.",
-  "placements": [
-   [
-    "M03",
-    "S09"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I110",
-  "name": "Leaply",
-  "url": "https://theleaply.com/en/",
-  "type": "website",
-  "description": "Simple guidance for parents on how children grow, learn and develop.",
-  "placements": [
-   [
-    "M03",
-    "S09"
-   ],
-   [
-    "M03",
-    "S13"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I111",
-  "name": "PetMD",
-  "url": "https://PetMD.com",
-  "type": "website",
-  "description": "Trusted advice from vets on pet health, symptoms and care for dogs, cats and more.",
-  "placements": [
-   [
-    "M03",
-    "S09"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I112",
-  "name": "WebMD",
-  "url": "https://www.webmd.com",
-  "type": "website",
-  "description": "Look up symptoms, conditions and medicines in plain language, with health news and advice.",
-  "placements": [
-   [
-    "M03",
-    "S09"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I19",
-  "name": "TruePeopleSearch",
-  "url": "https://www.truepeoplesearch.com",
-  "type": "website",
-  "description": "Look up public records for a person or address in the United States.",
-  "placements": [
-   [
-    "M03",
-    "S10"
-   ]
-  ],
-  "active": true,
-  "image": "s18_truepeoplesearch.webp"
- },
- {
-  "id": "I113",
-  "name": "GoDaddy",
-  "url": "https://www.godaddy.com",
-  "type": "website",
-  "description": "Find a domain name, build a website and get your idea online.",
-  "placements": [
-   [
-    "M03",
-    "S11"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I114",
-  "name": "GoFundMe",
-  "url": "https://www.gofundme.com",
-  "type": "website",
-  "description": "Raise money for a cause, a person in need or a big idea, and share it with friends and family.",
-  "placements": [
-   [
-    "M03",
-    "S11"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I115",
-  "name": "Indeed",
-  "url": "https://www.indeed.com",
-  "type": "website",
-  "description": "Search millions of job listings, upload a resume and apply to jobs near you.",
-  "placements": [
-   [
-    "M03",
-    "S11"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I116",
-  "name": "Thumbtack",
-  "url": "https://www.thumbtack.com",
-  "type": "website",
-  "description": "Find and hire trusted local pros for home repairs, cleaning, moving, lessons and more.",
-  "placements": [
-   [
-    "M03",
-    "S11"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I117",
-  "name": "Facebook",
-  "url": "https://www.facebook.com",
-  "type": "website",
-  "description": "Keep up with friends and family, join groups, share photos and follow what matters to you.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I25",
-  "name": "Instagram",
-  "url": "https://www.instagram.com",
-  "type": "website",
-  "description": "Share photos, short videos and stories with friends, family and creators around the world.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true,
-  "image": "n01_instagram.webp"
- },
- {
-  "id": "I41",
-  "name": "Nextdoor",
-  "url": "https://nextdoor.com",
-  "type": "website",
-  "description": "Connect with the neighbours around you to share local news, tips and help.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true,
-  "image": "n17_nextdoor.webp"
- },
- {
-  "id": "I40",
-  "name": "Pinterest",
-  "url": "https://www.pinterest.com",
-  "type": "website",
-  "description": "Find and save ideas for recipes, home projects, style and more.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true,
-  "image": "n16_pinterest.webp"
- },
- {
-  "id": "I30",
-  "name": "Snapchat",
-  "url": "https://www.snapchat.com",
-  "type": "website",
-  "description": "Share photos and short videos with friends and chat using fun camera filters.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true,
-  "image": "n06_snapchat.webp"
- },
- {
-  "id": "I26",
-  "name": "TikTok",
-  "url": "https://www.tiktok.com",
-  "type": "website",
-  "description": "Watch and share short videos on any topic, from comedy and music to cooking and DIY.",
-  "placements": [
-   [
-    "M03",
-    "S12"
-   ]
-  ],
-  "active": true,
-  "image": "n02_tiktok.webp"
- },
- {
-  "id": "I118",
-  "name": "A Soft Murmur",
-  "url": "https://asoftmurmur.com",
-  "type": "website",
-  "description": "Mix rain, thunder, waves and wind into your own calming background sound for sleep and focus.",
-  "placements": [
-   [
-    "M03",
-    "S13"
-   ]
-  ],
-  "active": true
+  "image": "s04_mozart_ai.webp"
  },
  {
   "id": "I05",
@@ -678,69 +72,11 @@
   "placements": [
    [
     "M03",
-    "S13"
+    "C03"
    ]
   ],
   "active": true,
   "image": "s05_mynoise.webp"
- },
- {
-  "id": "I01",
-  "name": "Blob Opera",
-  "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw",
-  "type": "website",
-  "description": "Drag four colourful blobs up and down and they sing opera together. A Google Arts & Culture experiment that turns anyone into a choir conductor.",
-  "placements": [
-   [
-    "M04",
-    "S14"
-   ]
-  ],
-  "active": true,
-  "image": "s01_blob_opera.webp"
- },
- {
-  "id": "I119",
-  "name": "Every Noise at Once",
-  "url": "https://quint-t.github.io/Every-Noise-at-Once/",
-  "type": "website",
-  "description": "A giant map of music genres. Click any genre to hear a sample and explore sounds you have never heard.",
-  "placements": [
-   [
-    "M04",
-    "S14"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I15",
-  "name": "Forever Songs",
-  "url": "https://www.foreversongs.com",
-  "type": "website",
-  "description": "Custom songs written about the people and moments you love.",
-  "placements": [
-   [
-    "M04",
-    "S14"
-   ]
-  ],
-  "active": true,
-  "image": "s14_foreversongs.webp"
- },
- {
-  "id": "I120",
-  "name": "Graillon 3",
-  "url": "https://www.musehub.com/plugin/graillon-3",
-  "type": "website",
-  "description": "A free real-time voice changer plugin. Shift pitch and add effects to your voice for music, video and fun.",
-  "placements": [
-   [
-    "M04",
-    "S14"
-   ]
-  ],
-  "active": true
  },
  {
   "id": "I06",
@@ -750,596 +86,61 @@
   "description": "Spin a 3D globe and tune in to live radio stations from cities around the world.",
   "placements": [
    [
-    "M04",
-    "S14"
+    "M03",
+    "C03"
+   ],
+   [
+    "M05",
+    "C26"
    ]
   ],
   "active": true,
   "image": "s06_radio_garden.webp"
  },
  {
-  "id": "I35",
-  "name": "Spotify",
-  "url": "https://www.spotify.com",
+  "id": "I07",
+  "name": "Google Flow Music",
+  "url": "https://www.flowmusic.app/",
   "type": "website",
-  "description": "Listen to music, podcasts and playlists from artists around the world.",
+  "description": "Make songs by chatting with an AI music producer. Describe the song you imagine and it writes and sings it.",
   "placements": [
    [
-    "M04",
-    "S14"
+    "M01",
+    "C03"
    ]
   ],
   "active": true,
-  "image": "n11_spotify.webp"
+  "image": "s07_flow_music.webp"
  },
  {
-  "id": "I121",
-  "name": "Flow Free",
-  "url": "https://www.bigduckgames.com/flowfree",
+  "id": "I08",
+  "name": "Animated Drawings",
+  "url": "https://sketch.metademolab.com",
   "type": "website",
-  "description": "A relaxing puzzle game. Connect matching colours with pipes to fill the whole board.",
+  "description": "Upload a child's drawing of a person or character and watch it walk, jump and dance.",
   "placements": [
    [
-    "M04",
-    "S15"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I122",
-  "name": "Guess A Face",
-  "url": "https://www.GuessAFace.com",
-  "type": "website",
-  "description": "A fun guessing game. Can you name the famous face?",
-  "placements": [
-   [
-    "M04",
-    "S15"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I123",
-  "name": "Lichess",
-  "url": "https://lichess.org",
-  "type": "website",
-  "description": "Play chess online for free, against friends or players from around the world. No ads and no fees.",
-  "placements": [
-   [
-    "M04",
-    "S15"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I124",
-  "name": "Neave Games",
-  "url": "https://neave.com/",
-  "type": "website",
-  "description": "A collection of relaxing little games and soothing sounds you can play right in your browser.",
-  "placements": [
-   [
-    "M04",
-    "S15"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I33",
-  "name": "Pluto TV",
-  "url": "https://pluto.tv",
-  "type": "website",
-  "description": "Stream live TV channels and on-demand movies and shows.",
-  "placements": [
-   [
-    "M04",
-    "S16"
+    "M01",
+    "C02"
    ]
   ],
   "active": true,
-  "image": "n09_pluto_tv.webp"
+  "image": "s08_animated_drawings.webp"
  },
  {
-  "id": "I125",
-  "name": "Puffer",
-  "url": "https://puffer.stanford.edu",
+  "id": "I09",
+  "name": "Suno",
+  "url": "https://suno.com",
   "type": "website",
-  "description": "A Stanford research project that streams live TV for free, right in your browser.",
+  "description": "Type a few words about the song you want and AI writes the lyrics, music and vocals.",
   "placements": [
    [
-    "M04",
-    "S16"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I34",
-  "name": "Tubi",
-  "url": "https://tubitv.com",
-  "type": "website",
-  "description": "Stream movies and TV shows on demand.",
-  "placements": [
-   [
-    "M04",
-    "S16"
+    "M01",
+    "C03"
    ]
   ],
   "active": true,
-  "image": "n10_tubi.webp"
- },
- {
-  "id": "I21",
-  "name": "YouTube",
-  "url": "https://www.youtube.com",
-  "type": "website",
-  "description": "Watch videos on any topic, from music and comedy to tutorials and documentaries.",
-  "placements": [
-   [
-    "M04",
-    "S16"
-   ]
-  ],
-  "active": true,
-  "image": "s20_youtube.webp"
- },
- {
-  "id": "I126",
-  "name": "Google Photos",
-  "url": "https://photos.google.com",
-  "type": "website",
-  "description": "Back up your photos and videos, search them by what is in them, and share albums with family.",
-  "placements": [
-   [
-    "M04",
-    "S17"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I127",
-  "name": "Kleki",
-  "url": "https://kleki.com",
-  "type": "website",
-  "description": "A simple online paint tool. Draw and sketch in your browser with no sign-up.",
-  "placements": [
-   [
-    "M04",
-    "S17"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I128",
-  "name": "Photopea",
-  "url": "https://www.photopea.com",
-  "type": "website",
-  "description": "A free photo editor that runs in your browser and opens Photoshop files.",
-  "placements": [
-   [
-    "M04",
-    "S17"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I129",
-  "name": "Unsplash",
-  "url": "https://unsplash.com",
-  "type": "website",
-  "description": "Download beautiful photos taken by photographers around the world, free to use.",
-  "placements": [
-   [
-    "M04",
-    "S17"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I11",
-  "name": "Portable Car Jump Starter",
-  "url": "https://www.amazon.com/s?k=portable+car+jump+starter",
-  "type": "product",
-  "description": "Pocket-sized batteries that restart a flat car without a second vehicle. Browse them on Amazon.",
-  "placements": [
-   [
-    "M05",
-    "S18"
-   ]
-  ],
-  "active": true,
-  "image": "s11_car_jump_starter.webp"
- },
- {
-  "id": "I130",
-  "name": "Power Bank, Jump Starter, Air Compressor",
-  "url": "https://www.amazon.com/dp/B0H1D3S63R",
-  "type": "product",
-  "description": "One compact gadget for the car: jump a dead battery, inflate a tyre and charge your phone.",
-  "placements": [
-   [
-    "M05",
-    "S18"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I131",
-  "name": "Bambu Lab A1 Mini 3D Printer",
-  "url": "https://www.amazon.com/s?k=Bambu+Lab+A1+Mini+3D+printer",
-  "type": "product",
-  "description": "A small, easy 3D printer that prints your own designs and fun objects at home.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I132",
-  "name": "Cosmo Wonder Projector",
-  "url": "https://getcosmowonderprojector.com",
-  "type": "product",
-  "description": "A projector that fills your room with a glowing galaxy of stars and nebula light.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I133",
-  "name": "HP Smart Tank 5003 Ink Tank Printer",
-  "url": "https://www.amazon.com/s?k=HP+Smart+Tank+5003",
-  "type": "product",
-  "description": "A wireless printer with refillable ink tanks, built to print a lot for a low cost.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I134",
-  "name": "JubileeTV",
-  "url": "https://getjubileetv.com",
-  "type": "product",
-  "description": "Helps families look after an older loved one from afar by making their TV simple and controllable from your phone.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I135",
-  "name": "Meta Glasses",
-  "url": "https://www.amazon.com/s?k=Meta+smart+glasses",
-  "type": "product",
-  "description": "Smart glasses that take photos, play music and answer questions, all hands free.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I136",
-  "name": "Tagry AI Translation Earbuds",
-  "url": "https://www.amazon.com/s?k=TAGRY+AI+translation+earbuds",
-  "type": "product",
-  "description": "Wireless earbuds that translate speech between languages as you listen.",
-  "placements": [
-   [
-    "M05",
-    "S19"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I43",
-  "name": "Amazon",
-  "url": "https://www.amazon.com",
-  "type": "website",
-  "description": "Shop for almost anything, from gadgets and home goods to books and groceries.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true,
-  "image": "n19_amazon.webp"
- },
- {
-  "id": "I38",
-  "name": "Craigslist",
-  "url": "https://www.craigslist.org",
-  "type": "website",
-  "description": "Local classified ads for items for sale, jobs, housing and services.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true,
-  "image": "n14_craigslist.webp"
- },
- {
-  "id": "I39",
-  "name": "eBay",
-  "url": "https://www.ebay.com",
-  "type": "website",
-  "description": "Buy and sell new and used items through auctions and fixed-price listings.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true,
-  "image": "n15_ebay.webp"
- },
- {
-  "id": "I32",
-  "name": "Facebook Marketplace",
-  "url": "https://www.facebook.com/marketplace/",
-  "type": "website",
-  "description": "Buy and sell items with people in your local area.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true,
-  "image": "n08_facebook_marketplace.webp"
- },
- {
-  "id": "I137",
-  "name": "Nordstrom Rack",
-  "url": "https://www.nordstromrack.com",
-  "type": "website",
-  "description": "Name-brand clothes, shoes and accessories at discount prices.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I138",
-  "name": "SideDeals",
-  "url": "https://sidedeals.net",
-  "type": "website",
-  "description": "A daily deals site with discounted gadgets, home goods and gifts.",
-  "placements": [
-   [
-    "M05",
-    "S20"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I139",
-  "name": "Back Massager",
-  "url": "https://www.amazon.com/s?k=back+massager",
-  "type": "product",
-  "description": "A handheld massager to ease back and neck tension at home.",
-  "placements": [
-   [
-    "M05",
-    "S21"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I140",
-  "name": "Clark Shoes",
-  "url": "https://www.amazon.com/s?k=Clarks+shoes",
-  "type": "product",
-  "description": "Comfortable, well-made shoes for everyday life.",
-  "placements": [
-   [
-    "M05",
-    "S21"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I141",
-  "name": "CNET",
-  "url": "https://www.cnet.com",
-  "type": "website",
-  "description": "Expert reviews, news and advice on phones, computers, TVs and the gear you buy.",
-  "placements": [
-   [
-    "M05",
-    "S22"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I142",
-  "name": "Consumer Reports",
-  "url": "https://www.consumerreports.org",
-  "type": "website",
-  "description": "Independent, unbiased tests and ratings that help you pick the best products.",
-  "placements": [
-   [
-    "M05",
-    "S22"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I143",
-  "name": "iNaturalist",
-  "url": "https://www.inaturalist.org",
-  "type": "website",
-  "description": "Snap a photo of a plant or animal and the community helps you identify it. Join people exploring nature everywhere.",
-  "placements": [
-   [
-    "M06",
-    "S23"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I144",
-  "name": "Wild Animal Channel",
-  "url": "https://www.wildanimalchannel.com",
-  "type": "website",
-  "description": "Amazing videos of wild animals and nature from around the world.",
-  "placements": [
-   [
-    "M06",
-    "S23"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I145",
-  "name": "Coursera",
-  "url": "https://www.coursera.org",
-  "type": "website",
-  "description": "Take online courses and certificates from top universities and companies.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I146",
-  "name": "edX",
-  "url": "https://www.edx.org",
-  "type": "website",
-  "description": "Free and paid online courses from leading universities, in hundreds of subjects.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I147",
-  "name": "Harvard Free Online Courses",
-  "url": "https://pll.harvard.edu/catalog/free",
-  "type": "website",
-  "description": "Free courses from Harvard on subjects like computer science, health, history and more.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I148",
-  "name": "Khan Academy",
-  "url": "https://www.khanacademy.org",
-  "type": "website",
-  "description": "Free lessons, practice and videos for maths, science, history and much more, for every age.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I149",
-  "name": "MIT OpenCourseWare",
-  "url": "https://ocw.mit.edu",
-  "type": "website",
-  "description": "Free course materials from MIT. Read the notes and watch lectures from real MIT classes.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I150",
-  "name": "University of the People",
-  "url": "https://www.uopeople.edu",
-  "type": "website",
-  "description": "A tuition-free online university offering degree programs from anywhere in the world.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I151",
-  "name": "Wikipedia",
-  "url": "https://www.wikipedia.org",
-  "type": "website",
-  "description": "The free online encyclopedia. Look up almost anything, written and improved by people everywhere.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true
- },
- {
-  "id": "I20",
-  "name": "Worldometer",
-  "url": "https://www.worldometers.info",
-  "type": "website",
-  "description": "Live counters for world population, births, energy and much more.",
-  "placements": [
-   [
-    "M06",
-    "S24"
-   ]
-  ],
-  "active": true,
-  "image": "s19_worldometers.webp"
+  "image": "s09_suno.webp"
  },
  {
   "id": "I10",
@@ -1349,40 +150,96 @@
   "description": "Breathtaking 360-degree aerial panoramas and videos of places around the world.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M05",
+    "C26"
+   ],
+   [
+    "M05",
+    "C30"
    ]
   ],
   "active": true,
   "image": "s10_airpano.webp"
  },
  {
-  "id": "I152",
-  "name": "Airplanes.Live",
-  "url": "https://globe.airplanes.live/",
-  "type": "website",
-  "description": "A live map of aircraft flying right now. Watch planes move across the globe in real time.",
+  "id": "I11",
+  "name": "Portable Car Jump Starters",
+  "url": "https://www.amazon.com/s?k=portable+car+jump+starter",
+  "type": "product",
+  "description": "Pocket-sized batteries that restart a flat car without a second vehicle. Browse them on Amazon.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M04",
+    "C22"
    ]
   ],
-  "active": true
+  "active": true,
+  "image": "s11_car_jump_starter.webp"
  },
  {
-  "id": "I153",
-  "name": "Atlas Obscura",
-  "url": "https://www.atlasobscura.com",
+  "id": "I12",
+  "name": "ChatGPT",
+  "url": "https://www.chatgpt.com",
   "type": "website",
-  "description": "A guide to the world's strangest, most wonderful places and hidden gems worth visiting.",
+  "description": "Ask questions, draft text, plan trips, get ideas or learn something new by chatting with an AI assistant.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M01",
+    "C01"
    ]
   ],
-  "active": true
+  "active": true,
+  "image": "s12_chatgpt.webp"
+ },
+ {
+  "id": "I13",
+  "name": "Adobe Firefly",
+  "url": "https://firefly.adobe.com/",
+  "type": "website",
+  "description": "Turn a few words into images with Adobe's AI creative studio. Adobe says free generations refresh daily.",
+  "placements": [
+   [
+    "M01",
+    "C02"
+   ]
+  ],
+  "active": true,
+  "note": "Deryck's link was a Facebook post by Adobe Firefly pointing to firefly.adobe.com; we link the site directly. Owner to confirm. Needs its own picture (s21_adobe_firefly).",
+  "image": "s21_adobe_firefly.webp"
+ },
+ {
+  "id": "I14",
+  "name": "FamilySearch",
+  "url": "https://www.familysearch.com",
+  "type": "website",
+  "description": "Build your family tree and search billions of historical records from around the world.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
+   ]
+  ],
+  "active": true,
+  "image": "s13_familysearch.webp"
+ },
+ {
+  "id": "I15",
+  "name": "ForeverSongs",
+  "url": "https://www.foreversongs.com",
+  "type": "website",
+  "description": "Custom songs written about the people and moments you love.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "s14_foreversongs.webp"
  },
  {
   "id": "I16",
@@ -1392,40 +249,129 @@
   "description": "Compare flights, see prices across dates and explore where you can fly.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M05",
+    "C26"
    ]
   ],
   "active": true,
   "image": "s15_google_flights.webp"
  },
  {
-  "id": "I154",
-  "name": "Hotels.com",
-  "url": "https://hotels.com",
+  "id": "I17",
+  "name": "Idomoo",
+  "url": "https://www.idomoo.com",
   "type": "website",
-  "description": "Search and book hotels around the world, with rewards for staying.",
+  "description": "Turn data into personalised videos, where every viewer sees a video made just for them.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M01",
+    "C04"
    ]
   ],
-  "active": true
+  "active": true,
+  "image": "s16_idomoo.webp"
  },
  {
-  "id": "I155",
-  "name": "Skiplagged",
-  "url": "https://skiplagged.com",
+  "id": "I18",
+  "name": "MyHeritage",
+  "url": "https://www.myheritage.com/",
   "type": "website",
-  "description": "Find cheaper flights, including smart routes other sites do not show you.",
+  "description": "Discover your family history with family trees, historical records and photo tools.",
   "placements": [
    [
-    "M06",
-    "S25"
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
    ]
   ],
-  "active": true
+  "active": true,
+  "image": "s17_myheritage.webp"
+ },
+ {
+  "id": "I19",
+  "name": "TruePeopleSearch",
+  "url": "https://www.truepeoplesearch.com",
+  "type": "website",
+  "description": "Look up public records for a person or address in the United States.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ]
+  ],
+  "active": true,
+  "image": "s18_truepeoplesearch.webp"
+ },
+ {
+  "id": "I20",
+  "name": "Worldometers",
+  "url": "https://www.worldometers.info",
+  "type": "website",
+  "description": "Live counters for world population, births, energy and much more.",
+  "placements": [
+   [
+    "M05",
+    "C28"
+   ]
+  ],
+  "active": true,
+  "image": "s19_worldometers.webp"
+ },
+ {
+  "id": "I21",
+  "name": "YouTube",
+  "url": "https://www.youtube.com",
+  "type": "website",
+  "description": "Watch videos on any topic, from music and comedy to tutorials and documentaries.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "s20_youtube.webp"
+ },
+ {
+  "id": "I22",
+  "name": "OpenArt Music Video Maker",
+  "url": "https://openart.ai/features/ai-music-video-generator/",
+  "type": "website",
+  "description": "Upload a song and AI builds a music video that cuts to the beat. You can also start from a text idea and choose the look.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "s22_openart.webp"
+ },
+ {
+  "id": "I23",
+  "name": "OiiOii Music Video Creator",
+  "url": "https://www.oiioii.ai/",
+  "type": "website",
+  "description": "Turn a whole song into a complete music video. The AI reads the music and lyrics and builds the story for you.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "s23_oiioii.webp"
  },
  {
   "id": "I24",
@@ -1433,9 +379,322 @@
   "url": "https://www.youtube.com/watch?v=3B7YkX7Pmk8",
   "type": "video",
   "description": "A short demo of making a music video from a single photo, using your own face and voice.",
-  "placements": [],
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ],
+   [
+    "M03",
+    "C17"
+   ]
+  ],
   "active": false,
   "image": "https://i.ytimg.com/vi/3B7YkX7Pmk8/hqdefault.jpg",
   "note": "Was a YouTube demo of Mozart AI. Mozart AI is already listed as I04, so this is dropped."
+ },
+ {
+  "id": "I25",
+  "name": "Instagram",
+  "url": "https://www.instagram.com/",
+  "type": "website",
+  "description": "Share photos, short videos and stories with friends, family and creators around the world.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n01_instagram.webp"
+ },
+ {
+  "id": "I26",
+  "name": "TikTok",
+  "url": "https://www.tiktok.com/",
+  "type": "website",
+  "description": "Watch and share short videos on any topic, from comedy and music to cooking and DIY.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n02_tiktok.webp"
+ },
+ {
+  "id": "I27",
+  "name": "Zoom",
+  "url": "https://www.zoom.com/",
+  "type": "website",
+  "description": "Hold video meetings and calls with friends, family or coworkers.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n03_zoom.webp"
+ },
+ {
+  "id": "I28",
+  "name": "AVG Cleaner",
+  "url": "https://www.avg.com/en-us/avg-memory-cleaner",
+  "type": "website",
+  "description": "A tool from AVG that helps free up memory and space so a slow computer can run better.",
+  "placements": [
+   [
+    "M02",
+    "C06"
+   ]
+  ],
+  "active": true,
+  "image": "n04_avg_cleaner.webp"
+ },
+ {
+  "id": "I29",
+  "name": "Microsoft Teams",
+  "url": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
+  "type": "website",
+  "description": "Chat, meet and share files with your team, class or family in one place.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n05_microsoft_teams.webp"
+ },
+ {
+  "id": "I30",
+  "name": "Snapchat",
+  "url": "https://www.snapchat.com/",
+  "type": "website",
+  "description": "Share photos and short videos with friends and chat using fun camera filters.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n06_snapchat.webp"
+ },
+ {
+  "id": "I31",
+  "name": "Picsart Photo & Video Editor",
+  "url": "https://picsart.com/",
+  "type": "website",
+  "description": "Edit photos and videos with filters, effects and easy design tools.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true,
+  "image": "n07_picsart.webp"
+ },
+ {
+  "id": "I32",
+  "name": "Facebook Marketplace",
+  "url": "https://www.facebook.com/marketplace/",
+  "type": "website",
+  "description": "Buy and sell items with people in your local area.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true,
+  "image": "n08_facebook_marketplace.webp"
+ },
+ {
+  "id": "I33",
+  "name": "Pluto TV",
+  "url": "https://pluto.tv/",
+  "type": "website",
+  "description": "Stream live TV channels and on-demand movies and shows.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "n09_pluto_tv.webp"
+ },
+ {
+  "id": "I34",
+  "name": "Tubi",
+  "url": "https://tubitv.com/",
+  "type": "website",
+  "description": "Stream movies and TV shows on demand.",
+  "placements": [
+   [
+    "M03",
+    "C17"
+   ]
+  ],
+  "active": true,
+  "image": "n10_tubi.webp"
+ },
+ {
+  "id": "I35",
+  "name": "Spotify",
+  "url": "https://www.spotify.com/",
+  "type": "website",
+  "description": "Listen to music, podcasts and playlists from artists around the world.",
+  "placements": [
+   [
+    "M03",
+    "C03"
+   ]
+  ],
+  "active": true,
+  "image": "n11_spotify.webp"
+ },
+ {
+  "id": "I36",
+  "name": "WhatsApp",
+  "url": "https://www.whatsapp.com/",
+  "type": "website",
+  "description": "Send messages, photos and voice notes, and make calls to friends and family.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n12_whatsapp.webp"
+ },
+ {
+  "id": "I37",
+  "name": "Signal",
+  "url": "https://signal.org/",
+  "type": "website",
+  "description": "A private messaging app for texts, calls and photos, with end-to-end encryption.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n13_signal.webp"
+ },
+ {
+  "id": "I38",
+  "name": "craigslist",
+  "url": "https://www.craigslist.org/",
+  "type": "website",
+  "description": "Local classified ads for items for sale, jobs, housing and services.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true,
+  "image": "n14_craigslist.webp"
+ },
+ {
+  "id": "I39",
+  "name": "eBay",
+  "url": "https://www.ebay.com/",
+  "type": "website",
+  "description": "Buy and sell new and used items through auctions and fixed-price listings.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true,
+  "image": "n15_ebay.webp"
+ },
+ {
+  "id": "I40",
+  "name": "Pinterest",
+  "url": "https://www.pinterest.com/",
+  "type": "website",
+  "description": "Find and save ideas for recipes, home projects, style and more.",
+  "placements": [
+   [
+    "M02",
+    "C07"
+   ]
+  ],
+  "active": true,
+  "image": "n16_pinterest.webp"
+ },
+ {
+  "id": "I41",
+  "name": "Nextdoor",
+  "url": "https://nextdoor.com/",
+  "type": "website",
+  "description": "Connect with the neighbours around you to share local news, tips and help.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ]
+  ],
+  "active": true,
+  "image": "n17_nextdoor.webp"
+ },
+ {
+  "id": "I42",
+  "name": "Google Flow",
+  "url": "https://labs.google/fx/tools/flow",
+  "type": "website",
+  "description": "Google's AI filmmaking tool that turns your written ideas into video scenes.",
+  "placements": [
+   [
+    "M01",
+    "C04"
+   ]
+  ],
+  "active": true,
+  "image": "n18_google_flow.webp"
+ },
+ {
+  "id": "I43",
+  "name": "Amazon",
+  "url": "https://www.amazon.com/",
+  "type": "website",
+  "description": "Shop for almost anything, from gadgets and home goods to books and groceries.",
+  "placements": [
+   [
+    "M02",
+    "C13"
+   ]
+  ],
+  "active": true,
+  "image": "n19_amazon.webp"
+ },
+ {
+  "id": "I44",
+  "name": "Ancestry",
+  "url": "https://www.ancestry.com/",
+  "type": "website",
+  "description": "Build a family tree and search historical records to discover your family story.",
+  "placements": [
+   [
+    "M02",
+    "C14"
+   ],
+   [
+    "M02",
+    "C15"
+   ]
+  ],
+  "active": true,
+  "image": "n20_ancestry.webp"
  }
 ]

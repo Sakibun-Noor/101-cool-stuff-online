@@ -1,7 +1,7 @@
 // 101 Cool Stuff Online - single-page app. Real URLs via the History API.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ICONS = { ai: 'AI_Icon', 'helpful-tools': 'Helpful_Tools_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
+const ICONS = { ai: 'AI_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
 const SITE = '101 Cool Stuff Online';
 const IMG = (file, size = 'md') => /^https?:/.test(file) ? file : `/assets/img/${size}/${file}`;
 const FOC = f => `object-position:50% ${(cfg.focus || {})[f] ?? 50}%`;
@@ -51,20 +51,28 @@ function catCard(m, c) {
 
 /* ---------- views ---------- */
 function viewHome() {
-  const cards = masters.map(m => {
-    const mc = cfg.masters[m.slug], cats = catsOf(m.id);
-    const total = items.filter(i => i.placements.some(([x]) => x === m.id)).length;
-    return `<section class="hcat" id="${m.slug}" aria-labelledby="h-${m.slug}">
-      <a class="hc-top" href="${hrefM(m)}" data-link><img src="${IMG(mc.feature.image)}" style="${FOC(mc.feature.image)}" alt="" width="800" height="450" loading="lazy">
-        <span class="hc-title"><img src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300"><h2 id="h-${m.slug}">${esc(m.name)}</h2></span><span class="hc-n">${total}</span></a>
-      <ul class="hc-subs">${cats.map(c => `<li><a href="${hrefC(m, c)}" data-link>${esc(c.name)}<small>${countIn(m.id, c.id)}</small></a></li>`).join('')}</ul></section>`;
+  const sections = masters.map(m => {
+    const mc = cfg.masters[m.slug];
+    const feat = mc.feature.image;
+    const tiles = mc.featured.map(id => cById[id]).filter(c => validPair(m.id, c.id) || true).map(c => `
+      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="800" height="450" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
+    return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
+      <div class="m-head"><img src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300">
+        <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
+        <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
+      <div class="m-grid">
+        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="800" height="450" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
+        ${tiles}</div></section>`;
   }).join('');
   return { title: SITE, h1: null, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
-      <div class="hero-live"><h1>Picked by People</h1><p>Real favourites from our curious, creative community.</p></div>
-      <img class="collage" src="/assets/hero/hero-collage.webp" width="1582" height="624" alt="" fetchpriority="high">
+      <h1>Picked by People</h1>
+      <img class="wide" src="/assets/hero/hero-wide.webp" width="2172" height="624" alt="Real favourites from our curious, creative community." fetchpriority="high">
+      <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
+      <div class="hero-live"><h2 aria-hidden="true">Picked by People</h2><p>Real favourites from our curious, creative community.</p><a href="#masters-start" data-scroll aria-label="Start exploring">${arrow}</a></div>
+      <img class="collage" src="/assets/hero/hero-collage.webp" width="1582" height="624" alt="">
     </div></section>
-    <div class="wrap home-masters" id="masters-start">${cards}</div>` };
+    <div class="wrap home-masters" id="masters-start">${sections}</div>` };
 }
 
 function viewMaster(m) {
