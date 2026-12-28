@@ -1,7 +1,7 @@
 // 101 Cool Stuff Online - single-page app. Real URLs via the History API.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ICONS = { ai: 'AI_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
+const ICONS = { ai: 'AI_Icon', 'helpful-tools': 'Helpful_Tools_Icon', lifestyle: 'Lifestyle_Icon', entertainment: 'Entertainment_Icon', products: 'Products_Icon', discovery: 'Discovery_Icon' };
 const icon = (m, cls = '') => ICONS[m.slug] ? `<img ${cls ? 'class="' + cls + '" ' : ''}src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300">` : '';
 const SITE = '101 Cool Stuff Online';
 const IMG = (file, size = 'md') => /^https?:/.test(file) ? file : `/assets/img/${size}/${file}`;
@@ -39,7 +39,7 @@ function itemCard(i, ctx) {
   const cat = cById[pc], mas = mById[pm];
   const label = i.type === 'product' ? 'View Product' : i.type === 'video' ? 'Watch Video' : 'Visit Website';
   return `<article class="icard">
-    <div class="ph"><img src="${IMG(i.image || cat.image)}" style="${FOC(i.image || cat.image)}" alt="" width="800" height="450" loading="lazy"><span class="badge">${i.type === 'product' ? 'Product' : i.type === 'video' ? 'Video' : 'Website'}</span><span class="host">${esc(i.type === 'video' ? 'YouTube video' : new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
+    <div class="meta"><span class="badge">${i.type === 'product' ? 'Product' : i.type === 'video' ? 'Video' : 'Website'}</span><span class="host">${esc(i.type === 'video' ? 'YouTube video' : new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>
     <div class="bd"><h3>${esc(i.name)}</h3><p>${esc(i.description)}</p>
     ${ctx ? '' : `<span class="path">${esc(mas.name)} &rsaquo; ${esc(cat.name)}</span>`}
     <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}<span class="sr"> ${esc(i.name)} (opens in a new tab)</span></a></div></article>`;
