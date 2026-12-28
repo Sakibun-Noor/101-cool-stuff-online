@@ -37,6 +37,12 @@ function crumbs(trail) {
 function itemCard(i, ctx) {
   const [pm, pc] = ctx || i.placements[0];
   const cat = cById[pc], mas = mById[pm];
+  if (i.type === 'amazon') return `<article class="icard amz">
+    <div class="meta"><span class="badge">Amazon item</span><span class="host">${esc(i.brand)}</span></div>
+    <div class="bd"><h3>${esc(i.name)}</h3><p>${esc(i.description)}</p>
+    <span class="model">Model: <b>${esc(i.model)}</b></span>
+    ${ctx ? '' : `<span class="path">${esc(mas.name)} &rsaquo; ${esc(cat.name)}</span>`}
+    <p class="buy">Item can be purchased on <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer">www.amazon.com<span class="sr"> (opens in a new tab)</span></a></p></div></article>`;
   const label = i.type === 'product' ? 'View Product' : i.type === 'video' ? 'Watch Video' : 'Visit Website';
   return `<article class="icard">
     <div class="meta"><span class="badge">${i.type === 'product' ? 'Product' : i.type === 'video' ? 'Video' : 'Website'}</span><span class="host">${esc(i.type === 'video' ? 'YouTube video' : new URL(i.url).hostname.replace(/^www\./, ''))}</span></div>

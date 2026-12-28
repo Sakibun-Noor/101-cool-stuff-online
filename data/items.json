@@ -1393,5 +1393,53 @@
     "placements": [],
     "active": false,
     "note": "Was a YouTube demo of Mozart AI. Mozart AI is already listed as I04, so this is dropped."
+  },
+  {
+    "id": "I156",
+    "name": "Vocvee 10-Inch Hybrid Frying Pan with Lid",
+    "type": "amazon",
+    "model": "SSP-042",
+    "brand": "Vocvee",
+    "description": "Tri-ply stainless steel with a laser-etched nonstick surface. Works on every cooktop, including induction, and is oven and dishwasher safe.",
+    "placements": [
+      [
+        "M05",
+        "S26"
+      ]
+    ],
+    "active": true,
+    "note": "Deryck bought this on Amazon. Exact item from his screenshots: Vocvee, model SSP-042, size 10 inch + lid. No link, no price (his rules)."
+  },
+  {
+    "id": "I157",
+    "name": "Toshiba 8,000 BTU Portable Air Conditioner",
+    "type": "amazon",
+    "model": "RAC-PD0812CRU",
+    "brand": "Toshiba",
+    "description": "A white portable air conditioner with 8,000 BTU of cooling power. Roll it into any room and vent it through a window.",
+    "placements": [
+      [
+        "M05",
+        "S26"
+      ]
+    ],
+    "active": true,
+    "note": "Deryck bought this on Amazon. Model from his screenshot: Toshiba RAC-PD0812CRU. No link, no price."
+  },
+  {
+    "id": "I158",
+    "name": "Head Shaver (brand to confirm)",
+    "type": "amazon",
+    "model": "002",
+    "brand": "",
+    "description": "",
+    "placements": [
+      [
+        "M05",
+        "S21"
+      ]
+    ],
+    "active": false,
+    "note": "ON HOLD. Amazon listing he showed = SHPAVVER model 002 (razor label MS-672, he says same). But his order page says Ufree 7D Rotating Head Shaver. Ask which brand he actually bought."
   }
 ]

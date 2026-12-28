@@ -228,3 +228,8 @@ main{outline:none;min-height:60vh}
 .m-tab{flex-shrink:0;padding-inline:clamp(6px,.7vw,12px)}
 .m-tab img{width:clamp(40px,3.6vw,56px)}
 .m-gap{width:clamp(40px,3.6vw,56px)}
+
+.icard .model{font-size:13.5px;color:var(--ink-soft)}
+.icard .model b{color:var(--ink);font-weight:700}
+.icard .buy{flex:none;font-size:14px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.icard .buy a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
