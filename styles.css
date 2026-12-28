@@ -31,7 +31,7 @@ main{outline:none;min-height:60vh}
 .masters{display:flex;justify-content:center;gap:clamp(2px,1vw,10px)}
 .m-tab{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px clamp(8px,1.2vw,18px) 6px;border-radius:12px;position:relative;transition:background .2s,transform .2s}
 .m-tab img{width:clamp(44px,4.4vw,64px);height:auto;mix-blend-mode:normal;transition:transform .25s}
-.m-tab span{font-family:var(--serif);font-weight:700;font-size:clamp(13px,1.2vw,17px);color:var(--ink);position:relative}
+.m-tab span{white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(13px,1.2vw,17px);color:var(--ink);position:relative}
 .m-tab span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .m-tab:hover{background:var(--wash)}
 .m-tab:hover img{transform:scale(1.06)}
@@ -203,3 +203,10 @@ main{outline:none;min-height:60vh}
   .skip{background:#eef0f7;color:#0e1322}
   .hero-box{box-shadow:0 0 0 1px #2b3450}
 }
+
+/* category without a logo yet (Helpful Tools): text only, no icon column */
+.m-head.no-ic{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "btn"}
+@media (max-width:1100px){.m-head.no-ic{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt btn"}}
+@media (max-width:620px){.m-head.no-ic{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "btn"}}
+.m-gap{display:block;width:clamp(44px,4.4vw,64px);aspect-ratio:4/3}
+@media (max-width:1100px){.m-gap{width:48px}}
