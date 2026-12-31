@@ -57,6 +57,34 @@ function catCard(m, c) {
 }
 
 /* ---------- views ---------- */
+
+/* ---------- hero: Deryck's design, only the woman changes ---------- */
+const HERO_WOMEN = ['w01','w02','w03','w04','w05','w06','w07','w08','w09','w10'];
+const HERO_SPOT = {
+  wide: { w: 2000, h: 588, pts: [[777,0],[724,215],[822,250],[878,542],[884,588],[1100,588],[1105,575],[1232,296],[1290,268],[1352,0]] },
+  tall: { w: 941, h: 1672, pts: [[430,285],[925,150],[941,145],[941,1095],[520,1168],[490,1160]] }
+};
+function heroWomen(kind) {
+  const { w, h, pts } = HERO_SPOT[kind];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const clip = pts.map(([x, y]) => (x / w * 100).toFixed(2) + '% ' + (y / h * 100).toFixed(2) + '%').join(',');
+  const box = 'left:' + (x0 / w * 100).toFixed(2) + '%;top:' + (y0 / h * 100).toFixed(2) + '%;width:' + ((x1 - x0) / w * 100).toFixed(2) + '%;height:' + ((y1 - y0) / h * 100).toFixed(2) + '%';
+  return '<div class="hero-women ' + kind + '" style="clip-path:polygon(' + clip + ')" aria-hidden="true">' +
+    HERO_WOMEN.map((n, i) => '<img class="' + (i ? '' : 'on') + '" style="' + box + '" src="/assets/hero/women/' + n + '.webp" alt=""' + '>').join('') + '</div>';
+}
+let heroTimer = 0;
+function startHero() {
+  clearInterval(heroTimer);
+  const lists = [...main.querySelectorAll('.hero-women')];
+  if (!lists.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let i = 0;
+  heroTimer = setInterval(() => {
+    i = (i + 1) % HERO_WOMEN.length;
+    lists.forEach(l => [...l.children].forEach((im, k) => im.classList.toggle('on', k === i)));
+  }, 5500);
+}
+
 function viewHome() {
   const sections = masters.map(m => {
     const mc = cfg.masters[m.slug];
@@ -74,10 +102,12 @@ function viewHome() {
   return { title: SITE, h1: null, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
       <h1>Picked by People</h1>
-      <img class="wide" src="/assets/hero/hero-wide.webp" width="2172" height="624" alt="Real favourites from our curious, creative community." fetchpriority="high">
+      <img class="wide" src="/assets/hero/hero-wide-v2.webp" width="2000" height="588" alt="Selected by our Staff. These are our favorite apps, products and websites." fetchpriority="high">
+      ${heroWomen('wide')}
       <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
-      <div class="hero-live"><h2 aria-hidden="true">Picked by People</h2><p>Real favourites from our curious, creative community.</p><a href="#masters-start" data-scroll aria-label="Start exploring">${arrow}</a></div>
-      <img class="collage" src="/assets/hero/hero-collage.webp" width="1582" height="624" alt="">
+      <img class="collage" src="/assets/hero/hero-tall-v2.webp" width="941" height="1672" alt="">
+      ${heroWomen('tall')}
+      <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
     </div></section>
     <div class="wrap home-masters" id="masters-start">${sections}</div>` };
 }
@@ -160,6 +190,7 @@ function render(first) {
   const url = new URL(location.href);
   const v = resolve(url);
   main.innerHTML = v.html;
+  startHero();
   document.title = v.title;
   const seg = url.pathname.split('/').filter(Boolean);
   nav.querySelectorAll('.m-tab').forEach(a => a.toggleAttribute('aria-current', seg[0] === 'm' && a.getAttribute('href') === `/m/${seg[1]}`) || a.removeAttribute('aria-current'));
