@@ -8,8 +8,13 @@ const IMG = (file, size = 'md') => /^https?:/.test(file) ? file : `/assets/img/$
 const FOC = f => `object-position:50% ${(cfg.focus || {})[f] ?? 50}%`;
 const PAGES = { about: 'About Us', contact: 'Contact Us', 'privacy-policy': 'Privacy Policy', 'terms-of-use': 'Terms of Use', disclaimer: 'Disclaimer' };
 
-const [tax, cfg, itemsRaw] = await Promise.all(['taxonomy', 'site', 'items'].map(n => fetch(`/data/${n}.json`).then(r => r.json())));
-const pageHtml = Object.fromEntries(await Promise.all(Object.keys(PAGES).map(async k => [k, await fetch(`/data/pages/${k}.html`).then(r => r.text())])));
+const [tax, cfg, itemsRaw] = await Promise.all(['taxonomy', 'site', 'items'].map(n => fetch(`/data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }))).catch(err => {
+  $('#main').innerHTML = '<div class="wrap nf"><h1>The page did not load</h1><p>Check your connection, then <a href="" style="text-decoration:underline">try again</a>.</p></div>';
+  throw err;
+});
+// The five text pages load only when they are needed.
+const pageHtml = {};
+const loadPage = async k => pageHtml[k] ??= await fetch(`/data/pages/${k}.html`).then(r => { if (!r.ok) throw new Error(k); return r.text(); });
 const masters = tax.masters;
 const mBySlug = Object.fromEntries(masters.map(m => [m.slug, m]));
 const mById = Object.fromEntries(masters.map(m => [m.id, m]));
@@ -50,9 +55,14 @@ function itemCard(i, ctx) {
     ${ctx ? '' : `<span class="path">${esc(mas.name)} &rsaquo; ${esc(cat.name)}</span>`}
     <a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}<span class="sr"> ${esc(i.name)} (opens in a new tab)</span></a></div></article>`;
 }
+// The medium picture is already cached from the page before, so it sits behind the large one while that loads.
+function banner(file, title, text = '') {
+  return `<div class="lead" style="background-image:url(${IMG(file)})"><img src="${IMG(file, 'lg')}" style="${FOC(file)}" alt="" width="2400" height="800" fetchpriority="high">
+    <div class="cap"><h1>${esc(title)}</h1>${text ? `<p>${esc(text)}</p>` : ''}</div></div>`;
+}
 function catCard(m, c) {
   const n = countIn(m.id, c.id);
-  return `<a class="ccard" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="800" height="450" loading="lazy"></div>
+  return `<a class="ccard" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div>
     <div class="bd"><strong>${esc(c.name)}</strong>${n ? `<small>${n} ${n === 1 ? 'pick' : 'picks'}</small>` : ''}</div></a>`;
 }
 
@@ -64,51 +74,70 @@ const HERO_SPOT = {
   wide: { w: 2000, h: 588, x0: 690, x1: 1380, y0: 0, y1: 588 },
   tall: { w: 941, h: 1672, x0: 299, x1: 941, y0: 152, y1: 1169 }
 };
+const womanSrc = i => `/assets/hero/women/${HERO_WOMEN[i]}.webp`;
 function heroWomen(kind) {
   const { w, h, x0, x1, y0, y1 } = HERO_SPOT[kind];
-  const box = 'left:' + (x0 / w * 100).toFixed(3) + '%;top:' + (y0 / h * 100).toFixed(3) + '%;width:' + ((x1 - x0) / w * 100).toFixed(3) + '%;height:' + ((y1 - y0) / h * 100).toFixed(3) + '%';
-  return '<div class="hero-women ' + kind + '" aria-hidden="true">' +
-    HERO_WOMEN.map((n, i) => '<img class="' + (i ? '' : 'on') + '" style="' + box + '" src="/assets/hero/women/' + n + '.webp" alt="">').join('') + '</div>';
+  const pc = (v, t) => (v / t * 100).toFixed(3) + '%';
+  // Only the first photo loads with the page. startHero fetches each next one just before it is shown.
+  return `<div class="hero-women ${kind}" style="left:${pc(x0, w)};top:${pc(y0, h)};width:${pc(x1 - x0, w)};height:${pc(y1 - y0, h)}" aria-hidden="true">` +
+    HERO_WOMEN.map((_, i) => `<img ${i ? '' : `class="on" src="${womanSrc(0)}" fetchpriority="high"`} alt="">`).join('') + '<i class="seam"></i></div>';
 }
-let heroTimer = 0;
-function startHero() {
-  clearInterval(heroTimer);
-  const lists = [...main.querySelectorAll('.hero-women')];
-  if (!lists.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  let i = 0;
-  heroTimer = setInterval(() => {
-    if (document.hidden) return;
-    const prev = i; i = (i + 1) % HERO_WOMEN.length;
+const HERO_HOLD = 5200;
+let heroRun = 0, heroSeen = null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function startHero() {
+  const run = ++heroRun;
+  heroSeen?.disconnect();
+  const box = $('.hero-box', main);
+  if (!box || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let onScreen = true;
+  heroSeen = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; });
+  heroSeen.observe(box);
+  const lists = [...box.querySelectorAll('.hero-women')];
+  for (let i = 0; ;) {
+    const next = (i + 1) % HERO_WOMEN.length;
+    const pic = new Image(); pic.src = womanSrc(next);
+    const [ok] = await Promise.all([pic.decode().then(() => true, () => false), wait(HERO_HOLD)]);
+    while (run === heroRun && (document.hidden || !onScreen)) await wait(400);
+    if (run !== heroRun) return;
+    if (!ok) { await wait(HERO_HOLD); if (run !== heroRun) return; continue; }  // offline: keep the current photo, try again
+    const shown = lists.map(l => l.children[next]);
+    shown.forEach(im => { im.src = pic.src; });
+    await Promise.all(shown.map(im => im.decode().catch(() => {})));
+    if (run !== heroRun) return;
     lists.forEach(l => {
-      const k = [...l.children];
-      k.forEach(im => im.classList.remove('prev', 'anim'));
-      k[prev].classList.remove('on'); k[prev].classList.add('prev');
-      k[i].classList.add('on', 'anim');
+      l.classList.remove('run');
+      l.querySelectorAll('img').forEach(im => { im.className = ''; });
+      l.children[i].className = 'prev';
+      l.children[next].className = 'on';
+      void l.offsetWidth;
+      l.classList.add('run');
     });
-  }, 5600);
+    i = next;
+  }
 }
 
 function viewHome() {
   const sections = masters.map(m => {
     const mc = cfg.masters[m.slug];
     const feat = mc.feature.image;
-    const tiles = mc.featured.map(id => cById[id]).filter(c => validPair(m.id, c.id) || true).map(c => `
-      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="800" height="450" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
+    const tiles = mc.featured.map(id => cById[id]).map(c => `
+      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
       <div class="m-head${ICONS[m.slug] ? '' : ' no-ic'}">${icon(m)}
         <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
-        <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
-      <div class="m-grid">
-        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="800" height="450" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
+        <a class="btn-ghost" href="${hrefM(m)}" data-link><span class="lbl">Explore More</span> ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
+      <div class="m-grid" data-n="${mc.featured.length}">
+        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
         ${tiles}</div></section>`;
   }).join('');
   return { title: SITE, h1: null, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
-      <h1>Picked by People</h1>
+      <h1>Selected by our Staff</h1>
       <img class="wide" src="/assets/hero/hero-wide-v3.webp" width="2000" height="588" alt="Selected by our Staff. These are our favorite apps, products and websites." fetchpriority="high">
       ${heroWomen('wide')}
       <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
-      <img class="collage" src="/assets/hero/hero-tall-v3.webp" width="941" height="1672" alt="">
+      <img class="collage" src="/assets/hero/hero-tall-v3.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, products and websites.">
       ${heroWomen('tall')}
       <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
     </div></section>
@@ -120,8 +149,7 @@ function viewMaster(m) {
   const total = items.filter(i => i.placements.some(([x]) => x === m.id)).length;
   return { title: `${m.name} | ${SITE}`, html: `<div class="wrap page">
     ${crumbs([['Home', '/'], [m.name]])}
-    <div class="p-head">${icon(m, 'ic')}<div><h1>${esc(m.name)}</h1><p>${esc(mc.intro)}</p></div></div>
-    <div class="lead"><img src="${IMG(feat, 'lg')}" style="${FOC(feat)}" alt="" width="1920" height="1080"><b>${esc(mc.feature.headline)}</b></div>
+    ${banner(feat, m.name, mc.intro)}
     <h2 class="h-sec">All ${esc(m.name)} categories</h2>
     ${total ? `<p class="count">${total} ${total === 1 ? 'pick' : 'picks'} so far in ${esc(m.name)}. More are on the way.</p>` : ''}
     <div class="cgrid">${cats.map(c => catCard(m, c)).join('')}</div></div>` };
@@ -132,9 +160,8 @@ function viewCategory(m, c) {
   const sibs = catsOf(m.id);
   return { title: `${c.name} - ${m.name} | ${SITE}`, html: `<div class="wrap page">
     ${crumbs([['Home', '/'], [m.name, hrefM(m)], [c.name]])}
-    <div class="lead"><img src="${IMG(c.image, 'lg')}" style="${FOC(c.image)}" alt="" width="1920" height="1080"><b>${esc(c.name)}</b></div>
-    <h1 class="sr">${esc(c.name)}</h1>
-    <nav aria-label="More in ${esc(m.name)}"><div class="chips">${sibs.map(s => `<a class="chip" href="${hrefC(m, s)}" data-link ${s.id === c.id ? 'aria-current="page"' : ''}><img src="${IMG(s.image)}" style="${FOC(s.image)}" alt="" width="34" height="20">${esc(s.name)}</a>`).join('')}</div></nav>
+    ${banner(c.image, c.name)}
+    <nav aria-label="More in ${esc(m.name)}"><div class="chips">${sibs.map(s => `<a class="chip" href="${hrefC(m, s)}" data-link ${s.id === c.id ? 'aria-current="page"' : ''}><img src="${IMG(s.image)}" style="${FOC(s.image)}" alt="" width="34" height="22">${esc(s.name)}</a>`).join('')}</div></nav>
     ${list.length ? `<p class="count">${list.length} ${list.length === 1 ? 'pick' : 'picks'}</p><div class="igrid">${list.map(i => itemCard(i, [m.id, c.id])).join('')}</div>`
       : `<div class="empty"><strong>Nothing here yet</strong>We are still collecting the best of ${esc(c.name)}. Try another category above.</div>`}
   </div>` };
@@ -162,7 +189,7 @@ function viewSearch(q) {
   </div>` };
 }
 function viewPage(slug) {
-  let html = pageHtml[slug].replace(/href="contact\.html"/g, 'href="/contact" data-link');
+  let html = (pageHtml[slug] || '<h1>' + PAGES[slug] + '</h1><p>This page did not load. Check your connection and refresh.</p>').replace(/href="contact\.html"/g, 'href="/contact" data-link');
   const email = (cfg.contactEmail || '').trim();
   html = html.replace(/\[Insert official contact email address\]/, email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : 'coming soon');
   return { title: `${PAGES[slug]} | ${SITE}`, html: `<div class="wrap page"><div class="prose">${crumbs([['Home', '/'], [PAGES[slug]]])}${html}</div></div>` };
@@ -189,30 +216,58 @@ function resolve(url) {
 const main = $('#main'), live = $('#live'), nav = $('#masters');
 nav.innerHTML = masters.map(m => `<a class="m-tab" href="${hrefM(m)}" data-link>${icon(m) || '<i class="m-gap"></i>'}<span>${esc(m.name)}</span></a>`).join('');
 
-function render(first) {
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const centre = (row, el) => row && el && row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2 });
+function render(first, y = 0) {
   const url = new URL(location.href);
   const v = resolve(url);
   main.innerHTML = v.html;
   startHero();
   document.title = v.title;
   const seg = url.pathname.split('/').filter(Boolean);
-  nav.querySelectorAll('.m-tab').forEach(a => a.toggleAttribute('aria-current', seg[0] === 'm' && a.getAttribute('href') === `/m/${seg[1]}`) || a.removeAttribute('aria-current'));
-  nav.querySelectorAll('.m-tab[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
-  const qEl = $('#q'); if (qEl && seg[0] !== 'search') qEl.value = '';
-  if (seg[0] === 'search' && qEl) qEl.value = url.searchParams.get('q') || '';
+  nav.querySelectorAll('.m-tab').forEach(a => {
+    if (seg[0] === 'm' && a.getAttribute('href') === `/m/${seg[1]}`) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  // On a phone both rows scroll sideways: bring the current one into view.
+  centre(nav, $('[aria-current]', nav));
+  centre($('.chips', main), $('.chip[aria-current]', main));
+  const qEl = $('#q');
+  qEl.value = seg[0] === 'search' ? url.searchParams.get('q') || '' : '';
+  scrollTo({ top: y, behavior: 'instant' });
   if (!first) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
     live.textContent = v.title.split(' | ')[0];
     const h = $('h1', main) || main; h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   }
 }
-function go(href) { history.pushState({}, '', href); render(false); }
+// Text pages need their file first; everything else is already in memory.
+const ready = async () => { const k = location.pathname.replace(/\//g, ''); if (PAGES[k]) await loadPage(k).catch(() => {}); };
+// The picture you press grows into the banner of the page it opens.
+async function show(y, from) {
+  await ready();
+  if (!document.startViewTransition || calm.matches) return render(false, y);
+  if (from) from.style.viewTransitionName = 'lead';
+  document.startViewTransition(() => {
+    if (from) from.style.viewTransitionName = '';
+    render(false, y);
+    const lead = from && $('.lead', main);
+    if (lead) lead.style.viewTransitionName = 'lead';
+  }).finished.finally(() => { const l = $('.lead', main); if (l) l.style.viewTransitionName = ''; });
+}
+function go(href, from) {
+  history.replaceState({ y: scrollY }, '');
+  history.pushState({ y: 0 }, '', href);
+  show(0, from);
+}
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a'); if (!a) return;
   if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } return; }
-  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href')); }
+  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature') ? a : a.querySelector('.ph')); }
 });
 $('#search-form').addEventListener('submit', e => { e.preventDefault(); go('/search?q=' + encodeURIComponent($('#q').value.trim())); });
-addEventListener('popstate', () => render(false));
-render(true);
+history.scrollRestoration = 'manual';
+addEventListener('popstate', e => show(e.state?.y || 0));
+addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
+await ready();
+render(true, history.state?.y || 0);
