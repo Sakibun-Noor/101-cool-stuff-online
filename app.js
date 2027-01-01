@@ -128,8 +128,8 @@ function viewHome() {
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
       <div class="m-head${ICONS[m.slug] ? '' : ' no-ic'}">${icon(m)}
         <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
-        <a class="btn-ghost" href="${hrefM(m)}" data-link><span class="lbl">Explore More</span> ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
-      <div class="m-grid" data-n="${mc.featured.length}">
+        <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
+      <div class="m-grid">
         <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
         ${tiles}</div></section>`;
   }).join('');
@@ -274,7 +274,24 @@ document.addEventListener('click', e => {
   if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } return; }
   if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature, .q') ? a : a.querySelector('.ph')); }
 });
-$('#search-form').addEventListener('submit', e => { e.preventDefault(); go('/search?q=' + encodeURIComponent($('#q').value.trim())); });
+// Search. On phones it is only an icon until tapped: the first tap opens it, the next one searches.
+const sForm = $('#search-form'), sInput = $('#q');
+const openSearch = () => { sForm.classList.add('open'); sInput.focus(); sInput.select(); };
+const closeSearch = () => sForm.classList.remove('open');
+$('button', sForm).addEventListener('click', e => {
+  if (!sInput.offsetWidth || !sInput.value.trim()) { e.preventDefault(); openSearch(); }
+});
+sInput.addEventListener('focus', () => sForm.classList.add('open'));
+sForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = sInput.value.trim();
+  if (!q) return sInput.focus();
+  closeSearch(); sInput.blur();
+  go('/search?q=' + encodeURIComponent(q));
+});
+sForm.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); sInput.blur(); } });
+sForm.addEventListener('focusout', e => { if (e.relatedTarget && !sForm.contains(e.relatedTarget)) closeSearch(); });
+document.addEventListener('pointerdown', e => { if (!sForm.contains(e.target)) { closeSearch(); sInput.blur(); } });
 history.scrollRestoration = 'manual';
 addEventListener('popstate', e => show(e.state?.y || 0));
 addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
