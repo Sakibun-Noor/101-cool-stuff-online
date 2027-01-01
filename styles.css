@@ -104,10 +104,10 @@ main{outline:none;min-height:80vh}
 .m-head h2{font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
 .m-head p{margin-top:6px;font-size:14px;color:var(--ink-soft);max-width:24ch;min-height:3em}
 .m-grid{display:grid;grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:12px}
-.feature{display:block;aspect-ratio:16/9;min-height:130px;color:#fff}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,45,.72),rgba(10,20,45,.08) 62%)}
+.feature{display:flex;flex-direction:column;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line)}
+.feature img{flex:1;min-height:0}
 .lead::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,32,.82),rgba(8,14,32,.42) 30%,rgba(8,14,32,0) 62%)}
-.feature b{position:absolute;z-index:1;left:16px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(20px,2.2vw,34px);line-height:1.04;max-width:9ch;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.feature b{padding:8px 14px 11px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(19px,1.7vw,24px);line-height:1.15;text-align:center}
 .tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
 .tile .ph{aspect-ratio:16/9;border-radius:0}
 .tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
@@ -208,33 +208,10 @@ main{outline:none;min-height:80vh}
   .m-tab{padding:2px 6px 10px}
   .m-tab img{width:46px}
   .m-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .feature{grid-column:1/-1;aspect-ratio:21/9}
+  .feature{grid-column:1/-1;aspect-ratio:auto}
+  .feature img{flex:none;height:auto;aspect-ratio:21/9}
 }
-.quick{display:none}
-@media (max-width:760px){
-  .hero-box>.wide,.hero-go,.hero-women.wide{display:none}
-  /* phone home page: everything on one screen, nothing to scroll */
-  .home{display:flex;flex-direction:column;min-height:100svh}
-  .home main{flex:1 0 auto;min-height:0;display:flex}
-  .home .home-masters,.home .foot-logo{display:none}
-    .home-top{--hero-w:clamp(120px,calc((100svh - 334px)*.5628),calc(50vw - var(--edge)));flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto clamp(64px,calc(100svh - 264px - var(--hero-w)*1.7768),230px);align-content:start;gap:10px;padding:12px var(--edge)}
-  .home .hero{width:var(--hero-w);margin:0;padding:0}
-  .home .hero-box{border-radius:14px}
-  .quick{display:contents}
-  .q-side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
-  .q-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .q{position:relative;overflow:hidden;border-radius:var(--r);background:var(--wash);color:#fff}
-  .q img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .q::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,32,.86),rgba(8,14,32,.3) 42%,rgba(8,14,32,0) 70%)}
-  .q:active::after{background:rgba(8,14,32,.6)}
-  .q b{position:absolute;z-index:1;left:11px;right:6px;bottom:8px;font-family:var(--serif);font-size:clamp(17px,4.9vw,24px);line-height:1.1}
-  .q-row b{left:9px;right:2px;font-size:clamp(11px,3.75vw,20px)}
-  .home .site-foot{padding:9px 0 10px}
-  .home .foot-in{gap:3px}
-  .home .foot-links{gap:0 16px;max-width:300px}
-  .home .foot-links a{font-size:12.5px;padding:4px 0}
-  .home .foot-note{font-size:11px;line-height:1.35}
-}
+@media (max-width:760px){.hero-box>.wide,.hero-go,.hero-women.wide{display:none}}
 @media (min-width:761px){.hero-box>.collage,.hero-go-tall,.hero-women.tall{display:none}}
 @media (max-width:620px){
   .hero{margin-top:14px}
@@ -244,6 +221,12 @@ main{outline:none;min-height:80vh}
   .m-tab img{width:clamp(32px,10vw,44px)}
   .m-tab span{font-size:clamp(8.8px,2.85vw,15px);letter-spacing:0}
   .brand img{height:32px}
+  .m-head{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"ic txt" "btn btn"}
+  .m-head img{width:64px}
+  .master{padding:14px;border-radius:16px}
+  .m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-grid .tile:nth-child(4){grid-column:1/-1}
+  .m-grid .tile:nth-child(4) .ph{aspect-ratio:21/9}
   .page{padding-block:14px 48px}
   .lead{border-radius:16px;height:230px}
   .chips{gap:7px}

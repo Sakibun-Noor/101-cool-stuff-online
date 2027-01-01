@@ -133,19 +133,16 @@ function viewHome() {
         <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
         ${tiles}</div></section>`;
   }).join('');
-  // Phones get one screen: half-size hero with the six categories around it. Wider screens get the full sections.
-  const quick = masters.map(m => `<a class="q" href="${hrefM(m)}" data-link><img src="${IMG(cfg.masters[m.slug].feature.image)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(m.name)}</b></a>`);
-  return { title: SITE, home: true, html: `
-    <div class="home-top"><section class="hero" aria-label="Welcome"><div class="hero-box">
+  return { title: SITE, html: `
+    <section class="hero" aria-label="Welcome"><div class="hero-box">
       <h1>Selected by our Staff</h1>
       <img class="wide" src="/assets/hero/hero-wide-v3.webp" width="2000" height="588" alt="Selected by our Staff. These are our favorite apps, products and websites." fetchpriority="high">
       ${heroWomen('wide')}
       <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
       <img class="collage" src="/assets/hero/hero-tall-v3.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, products and websites.">
       ${heroWomen('tall')}
-      <a class="hero-go-tall" href="${hrefM(masters[0])}" data-link aria-label="Start exploring"></a>
+      <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
     </div></section>
-    <nav class="quick" aria-label="Categories"><div class="q-side">${quick.slice(0, 3).join('')}</div><div class="q-row">${quick.slice(3).join('')}</div></nav></div>
     <div class="wrap home-masters" id="masters-start">${sections}</div>` };
 }
 
@@ -225,7 +222,6 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 function render(first, y = 0) {
   const url = new URL(location.href);
   const v = resolve(url);
-  document.body.classList.toggle('home', !!v.home);
   main.innerHTML = v.html;
   startHero();
   document.title = v.title;
@@ -272,7 +268,7 @@ document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a'); if (!a) return;
   if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } return; }
-  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature, .q') ? a : a.querySelector('.ph')); }
+  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature') ? a : a.querySelector('.ph')); }
 });
 // Search. On phones it is only an icon until tapped: the first tap opens it, the next one searches.
 const sForm = $('#search-form'), sInput = $('#q');
