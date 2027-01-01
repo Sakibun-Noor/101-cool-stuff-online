@@ -313,7 +313,16 @@ sForm.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch()
 sForm.addEventListener('focusout', e => { if (e.relatedTarget && !sForm.contains(e.relatedTarget)) closeSearch(); });
 document.addEventListener('pointerdown', e => { if (!sForm.contains(e.target)) { closeSearch(); sInput.blur(); } });
 history.scrollRestoration = 'manual';
-addEventListener('popstate', e => show(e.state?.y || 0));
+/* phone menu */
+const mBtn = $('#menu-btn'), menu = $('#menu');
+const setMenu = on => { menu.hidden = !on; mBtn.setAttribute('aria-expanded', on); };
+mBtn.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !mBtn.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mBtn.focus(); } });
+document.addEventListener('focusin', e => { if (!menu.contains(e.target) && e.target !== mBtn) setMenu(false); });
+
+addEventListener('popstate', e => { setMenu(false); show(e.state?.y || 0); });
 addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
 await ready();
 render(true, history.state?.y || 0);
