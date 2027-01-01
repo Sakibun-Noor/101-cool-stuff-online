@@ -211,10 +211,14 @@ main{outline:none;min-height:80vh}
   .feature{grid-column:1/-1;aspect-ratio:auto}
   .feature img{flex:none;height:auto;aspect-ratio:21/9}
 }
-@media (max-width:760px){.hero-box>.wide,.hero-go,.hero-women.wide{display:none}}
+@media (max-width:760px){
+  .hero-box>.wide,.hero-go,.hero-women.wide{display:none}
+  /* the whole hero, down to the dogs, fits under the header on the first screen (137px = header + gaps) */
+  .hero{margin-top:10px}
+  .hero-box{max-width:max(170px,calc((100vh - 137px)*.5628));max-width:max(170px,calc((100svh - 137px)*.5628));margin-inline:auto}
+}
 @media (min-width:761px){.hero-box>.collage,.hero-go-tall,.hero-women.tall{display:none}}
 @media (max-width:620px){
-  .hero{margin-top:14px}
   /* all six logos in one row, nothing to swipe */
   .masters{display:flex;justify-content:space-between;gap:0;padding:0}
   .m-tab{padding:0 0 7px;gap:2px;min-width:30px;min-height:46px}
