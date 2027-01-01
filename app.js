@@ -5,8 +5,10 @@ const ICONS = { ai: 'AI_Icon', 'helpful-tools': 'Helpful_Tools_Icon', lifestyle:
 const icon = (m, cls = '') => ICONS[m.slug] ? `<img ${cls ? 'class="' + cls + '" ' : ''}src="/assets/icons/${ICONS[m.slug]}.webp" alt="" width="400" height="300">` : '';
 const SITE = '101 Cool Stuff Online';
 const IMG = (file, size = 'md') => /^https?:/.test(file) ? file : `/assets/img/${size}/${file}`;
+// Screens with more pixels get the full-size picture, so nothing looks soft.
+const SET = (f, wide) => /^https?:/.test(f) ? '' : `srcset="${IMG(f)} 1200w, ${IMG(f, 'lg')} 2400w" sizes="(max-width:760px) 380px, ${wide}px"`;
 const FOC = f => `object-position:50% ${(cfg.focus || {})[f] ?? 50}%`;
-const PAGES = { about: 'About Us', contact: 'Contact Us', 'privacy-policy': 'Privacy Policy', 'terms-of-use': 'Terms of Use', disclaimer: 'Disclaimer' };
+const PAGES = { about: 'About Us', contact: 'Contact Us', 'privacy-policy': 'Privacy Policy', 'terms-of-use': 'Terms of Use', disclaimer: 'Disclaimer' };  // Suggestions has its own view
 
 const [tax, cfg, itemsRaw] = await Promise.all(['taxonomy', 'site', 'items'].map(n => fetch(`/data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }))).catch(err => {
   $('#main').innerHTML = '<div class="wrap nf"><h1>The page did not load</h1><p>Check your connection, then <a href="" style="text-decoration:underline">try again</a>.</p></div>';
@@ -91,7 +93,7 @@ async function startHero() {
   const run = ++heroRun;
   heroSeen?.disconnect();
   const box = $('.hero-box', main);
-  if (!box || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!box) return;  // with system animations off the photos still change, just without the moving effect
   let onScreen = true;
   heroSeen = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; });
   heroSeen.observe(box);
@@ -124,22 +126,22 @@ function viewHome() {
     const mc = cfg.masters[m.slug];
     const feat = mc.feature.image;
     const tiles = mc.featured.map(id => cById[id]).map(c => `
-      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
+      <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" ${SET(c.image, 780)} style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
-      <div class="m-head${ICONS[m.slug] ? '' : ' no-ic'}">${icon(m)}
-        <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
-        <a class="btn-ghost" href="${hrefM(m)}" data-link>Explore More ${arrow}<span class="sr"> in ${esc(m.name)}</span></a></div>
       <div class="m-grid">
-        <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
+        <a class="feature" href="${hrefM(m)}" data-link><div class="ph"><img src="${IMG(feat)}" ${SET(feat, 820)} style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"></div>
+          <div class="m-head${ICONS[m.slug] ? '' : ' no-ic'}">${icon(m)}
+            <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
+            <span class="btn-ghost">More ${arrow}</span></div></a>
         ${tiles}</div></section>`;
   }).join('');
   return { title: SITE, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
       <h1>Selected by our Staff</h1>
-      <img class="wide" src="/assets/hero/hero-wide-v3.webp" width="2000" height="588" alt="Selected by our Staff. These are our favorite apps, products and websites." fetchpriority="high">
+      <img class="wide" src="/assets/hero/hero-wide-v4.webp" width="2172" height="639" alt="Selected by our Staff. These are our favorite apps, websites and products. Enjoy!" fetchpriority="high">
       ${heroWomen('wide')}
       <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
-      <img class="collage" src="/assets/hero/hero-tall-v3.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, products and websites.">
+      <img class="collage" src="/assets/hero/hero-tall-v4.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, websites and products. Enjoy!">
       ${heroWomen('tall')}
       <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
     </div></section>
@@ -196,6 +198,27 @@ function viewPage(slug) {
   html = html.replace(/\[Insert official contact email address\]/, email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : 'coming soon');
   return { title: `${PAGES[slug]} | ${SITE}`, html: `<div class="wrap page"><div class="prose">${crumbs([['Home', '/'], [PAGES[slug]]])}${html}</div></div>` };
 }
+function viewSuggest() {
+  const open = !!(cfg.contactEmail || '').trim();
+  return { title: `Suggestions | ${SITE}`, html: `<div class="wrap page"><div class="prose">${crumbs([['Home', '/'], ['Suggestions']])}
+    <h1>Suggestions</h1><p>Know a cool website, app, product or AI tool we should add? Tell us about it.</p>
+    <form class="suggest" id="suggest">
+      <label>What is it?<select name="kind"><option>Website</option><option>App</option><option>Product</option><option>AI tool</option><option>Something else</option></select></label>
+      <label>Name<input name="name" required maxlength="120" autocomplete="off"></label>
+      <label>Link<input name="link" type="url" required maxlength="500" placeholder="https://" autocomplete="off"></label>
+      <label>Why do you like it?<textarea name="why" rows="4" maxlength="1000"></textarea></label>
+      <button class="btn-ghost"${open ? '' : ' disabled'}>Send suggestion ${arrow}</button>
+      <p class="hint">${open ? 'This opens your email app with the message ready to send.' : 'Sending opens soon.'}</p>
+    </form></div></div>` };
+}
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'suggest') return;
+  e.preventDefault();
+  const to = (cfg.contactEmail || '').trim(); if (!to) return;
+  const f = new FormData(e.target);
+  const body = `Type: ${f.get('kind')}\nName: ${f.get('name')}\nLink: ${f.get('link')}\n\nWhy: ${f.get('why')}`;
+  location.href = `mailto:${to}?subject=${encodeURIComponent('Suggestion: ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+});
 function viewNotFound() {
   return { title: `Page not found | ${SITE}`, html: `<div class="wrap nf"><h1>We could not find that page</h1><p>It may have moved. <a class="btn-ghost" href="/" data-link style="margin-top:14px">Back to home ${arrow}</a></p></div>` };
 }
@@ -206,6 +229,7 @@ function resolve(url) {
   const seg = p.split('/').filter(Boolean);
   if (p === '/') return viewHome();
   if (seg.length === 1 && PAGES[seg[0]]) return viewPage(seg[0]);
+  if (p === '/suggestions') return viewSuggest();
   if (seg[0] === 'search') return viewSearch(url.searchParams.get('q') || '');
   if (seg[0] === 'm' && seg[1] && mBySlug[seg[1]]) {
     const m = mBySlug[seg[1]];
@@ -267,8 +291,8 @@ function go(href, from) {
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a'); if (!a) return;
-  if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } return; }
-  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature') ? a : a.querySelector('.ph')); }
+  if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - $('.site').offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.querySelector('.ph')); }
 });
 // Search. On phones it is only an icon until tapped: the first tap opens it, the next one searches.
 const sForm = $('#search-form'), sInput = $('#q');

@@ -9,6 +9,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/suggestions",
+      "destination": "/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/index.html"
     },

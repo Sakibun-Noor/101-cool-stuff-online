@@ -2,7 +2,7 @@
  "activatedMappings": [],
  "masters": {
   "ai": {
-   "intro": "Powerful tools to create images, music and video with AI.",
+   "intro": "Powerful tools you can use to create images, music and video.",
    "feature": {
     "headline": "Create with AI",
     "image": "master_ai.webp"
@@ -14,7 +14,7 @@
    ]
   },
   "helpful-tools": {
-   "intro": "Handy apps that make your computer and your day easier.",
+   "intro": "Helpful tools that make AI and Internet use more enjoyable.",
    "feature": {
     "headline": "Tools That Help",
     "image": "master_helpful-tools.webp"
