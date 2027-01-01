@@ -73,7 +73,7 @@ function catCard(m, c) {
 /* ---------- hero: Deryck's design, only the woman changes ---------- */
 const HERO_WOMEN = ['w01','w02','w03','w04','w05','w06','w07','w08','w09','w10'];
 const HERO_SPOT = {
-  wide: { w: 2000, h: 588, x0: 690, x1: 1380, y0: 0, y1: 588 },
+  wide: { w: 2400, h: 960, x0: 850, x1: 1660, y0: 10, y1: 960 },
   tall: { w: 941, h: 1672, x0: 299, x1: 941, y0: 152, y1: 1169 }
 };
 const womanSrc = i => `/assets/hero/women/${HERO_WOMEN[i]}.webp`;
@@ -138,9 +138,9 @@ function viewHome() {
   return { title: SITE, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
       <h1>Selected by our Staff</h1>
-      <img class="wide" src="/assets/hero/hero-wide-v4.webp" width="2172" height="639" alt="Selected by our Staff. These are our favorite apps, websites and products. Enjoy!" fetchpriority="high">
+      <div class="art"><img class="wide" src="/assets/hero/hero-wide-v5.webp" width="2400" height="960" alt="Selected by our Staff. These are our favorite apps, websites and products. Enjoy!" fetchpriority="high">
       ${heroWomen('wide')}
-      <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
+      <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a></div>
       <img class="collage" src="/assets/hero/hero-tall-v4.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, websites and products. Enjoy!">
       ${heroWomen('tall')}
       <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
@@ -208,7 +208,7 @@ function viewSuggest() {
       <label>Link<input name="link" type="url" required maxlength="500" placeholder="https://" autocomplete="off"></label>
       <label>Why do you like it?<textarea name="why" rows="4" maxlength="1000"></textarea></label>
       <button class="btn-ghost"${open ? '' : ' disabled'}>Send suggestion ${arrow}</button>
-      <p class="hint">${open ? 'This opens your email app with the message ready to send.' : 'Sending opens soon.'}</p>
+      <p class="hint">${open ? `This opens your email app with the message ready to send. No email app? Write to <a href="mailto:${esc(cfg.contactEmail.trim())}">${esc(cfg.contactEmail.trim())}</a>.` : 'Sending opens soon.'}</p>
     </form></div></div>` };
 }
 document.addEventListener('submit', e => {

@@ -51,12 +51,12 @@ main{outline:none;min-height:80vh}
 /* ---------- hero: the approved artwork is a cut-out on top, the women sit underneath ---------- */
 .hero{max-width:var(--max);margin:18px auto 0;padding:0 var(--edge)}
 .hero-box{position:relative;isolation:isolate;background:#c4f8db;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-up)}
-.hero-box>img{position:relative;z-index:2;display:block;width:100%;height:auto}
-.hero-box>.wide{aspect-ratio:2000/588}
+.hero-box img.wide,.hero-box>.collage{position:relative;z-index:2;display:block;width:100%;height:auto}
+.hero-box .wide{aspect-ratio:2400/960}
 .hero-box>.collage{aspect-ratio:941/1672}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-go,.hero-go-tall{position:absolute;z-index:3;border-radius:50%;transition:background .2s,transform .3s var(--out)}
-.hero-go{left:1.4%;top:73.6%;width:5.45%;height:18.4%}
+.hero-go{left:1.35%;top:67.2%;width:5.5%;height:13.7%}
 .hero-go-tall{left:74.8%;top:85.8%;width:15.4%;height:8.7%}
 .hero-go:hover,.hero-go-tall:hover{background:rgba(255,255,255,.16)}
 .hero-go:active,.hero-go-tall:active{background:rgba(255,255,255,.28)}
@@ -222,7 +222,7 @@ main{outline:none;min-height:80vh}
   .m-tab img{width:46px}
 }
 @media (max-width:760px){
-  .hero-box>.wide,.hero-go,.hero-women.wide{display:none}
+  .art{display:none}
   /* the whole hero, down to the dogs, fits under the header on the first screen (137px = header + gaps) */
   .hero{margin-top:10px}
   .hero-box{max-width:max(170px,calc((100vh - 137px)*.5628));max-width:max(170px,calc((100svh - 137px)*.5628));margin-inline:auto}
@@ -234,6 +234,12 @@ main{outline:none;min-height:80vh}
   .site-foot{padding:16px 0}
   .foot-links{position:fixed;z-index:30;left:0;right:0;bottom:0;height:38px;align-items:center;gap:0 clamp(18px,3vw,40px);background:var(--wash);border-top:1px solid var(--line)}
   .foot-links a{font-size:13.5px;padding:8px 0}
+}
+/* wide screens: the hero reaches down to the footer bar. It shows more or less of the artwork's
+   top and bottom, never stretched. 164px = header + gaps + footer bar */
+@media (min-width:761px){
+  .hero-box{--w:calc(min(100vw,var(--max)) - 2*var(--edge));height:clamp(calc(var(--w)/3.2),calc(100svh - 164px),calc(var(--w)*.4 - 7px))}
+  .art{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
 }
 @media (min-width:761px){.hero-box>.collage,.hero-go-tall,.hero-women.tall{display:none}}
 @media (max-width:620px){
