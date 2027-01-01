@@ -82,7 +82,9 @@ function heroWomen(kind) {
   return `<div class="hero-women ${kind}" style="left:${pc(x0, w)};top:${pc(y0, h)};width:${pc(x1 - x0, w)};height:${pc(y1 - y0, h)}" aria-hidden="true">` +
     HERO_WOMEN.map((_, i) => `<img ${i ? '' : `class="on" src="${womanSrc(0)}" fetchpriority="high"`} alt="">`).join('') + '<i class="seam"></i></div>';
 }
-const HERO_HOLD = 5200;
+// How long each woman stays up. Phones change half as often as wide screens (client request).
+const phone = matchMedia('(max-width:760px)');
+const heroHold = () => phone.matches ? 10400 : 5200;
 let heroRun = 0, heroSeen = null;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function startHero() {
@@ -97,10 +99,10 @@ async function startHero() {
   for (let i = 0; ;) {
     const next = (i + 1) % HERO_WOMEN.length;
     const pic = new Image(); pic.src = womanSrc(next);
-    const [ok] = await Promise.all([pic.decode().then(() => true, () => false), wait(HERO_HOLD)]);
+    const [ok] = await Promise.all([pic.decode().then(() => true, () => false), wait(heroHold())]);
     while (run === heroRun && (document.hidden || !onScreen)) await wait(400);
     if (run !== heroRun) return;
-    if (!ok) { await wait(HERO_HOLD); if (run !== heroRun) return; continue; }  // offline: keep the current photo, try again
+    if (!ok) { await wait(heroHold()); if (run !== heroRun) return; continue; }  // offline: keep the current photo, try again
     const shown = lists.map(l => l.children[next]);
     shown.forEach(im => { im.src = pic.src; });
     await Promise.all(shown.map(im => im.decode().catch(() => {})));

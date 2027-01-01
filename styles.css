@@ -217,9 +217,8 @@ main{outline:none;min-height:80vh}
   /* phone home page: everything on one screen, nothing to scroll */
   .home{display:flex;flex-direction:column;min-height:100svh}
   .home main{flex:1 0 auto;min-height:0;display:flex}
-  .home .masters,.home .home-masters,.home .foot-logo{display:none}
-  .home .site-in{padding-bottom:8px}
-  .home-top{--hero-w:clamp(120px,calc((100svh - 290px)*.5628),calc(50vw - var(--edge)));flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto clamp(84px,calc(100svh - 204px - var(--hero-w)*1.7768),230px);align-content:start;gap:10px;padding:12px var(--edge)}
+  .home .home-masters,.home .foot-logo{display:none}
+    .home-top{--hero-w:clamp(120px,calc((100svh - 334px)*.5628),calc(50vw - var(--edge)));flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto clamp(64px,calc(100svh - 264px - var(--hero-w)*1.7768),230px);align-content:start;gap:10px;padding:12px var(--edge)}
   .home .hero{width:var(--hero-w);margin:0;padding:0}
   .home .hero-box{border-radius:14px}
   .quick{display:contents}
@@ -240,11 +239,11 @@ main{outline:none;min-height:80vh}
 @media (min-width:761px){.hero-box>.collage,.hero-go-tall,.hero-women.tall{display:none}}
 @media (max-width:620px){
   .hero{margin-top:14px}
-  /* all six categories stay visible: two rows of three, nothing to swipe */
-  .masters{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 4px;padding:4px 0 5px}
-  .m-tab{flex-direction:row;gap:5px;padding:0;min-height:40px}
-  .m-tab img{width:32px}
-  .m-tab span{font-size:clamp(11.5px,3.45vw,15px)}
+  /* all six logos in one row, nothing to swipe */
+  .masters{display:flex;justify-content:space-between;gap:0;padding:0}
+  .m-tab{padding:0 0 7px;gap:2px;min-width:30px;min-height:46px}
+  .m-tab img{width:clamp(32px,10vw,44px)}
+  .m-tab span{font-size:clamp(8.8px,2.85vw,15px);letter-spacing:0}
   .brand img{height:32px}
   .m-head img{width:68px}
   .m-head h2{font-size:27px}
@@ -264,12 +263,6 @@ main{outline:none;min-height:80vh}
   .ccard .ph{aspect-ratio:4/3}
   .ccard .bd{flex-direction:column;gap:1px;padding-top:8px}
   .ccard strong{font-size:17px}
-}
-
-@media (max-width:380px){
-  .m-tab{gap:3px}
-  .m-tab img{width:25px}
-  .m-tab span{font-size:3.35vw}
 }
 
 @media (prefers-reduced-motion:reduce){
