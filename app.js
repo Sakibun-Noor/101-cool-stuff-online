@@ -131,16 +131,19 @@ function viewHome() {
         <a class="feature" href="${hrefM(m)}" data-link aria-label="${esc(mc.feature.headline)} - open ${esc(m.name)}"><img src="${IMG(feat)}" style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(mc.feature.headline)}</b></a>
         ${tiles}</div></section>`;
   }).join('');
-  return { title: SITE, h1: null, html: `
-    <section class="hero" aria-label="Welcome"><div class="hero-box">
+  // Phones get one screen: half-size hero with the six categories around it. Wider screens get the full sections.
+  const quick = masters.map(m => `<a class="q" href="${hrefM(m)}" data-link><img src="${IMG(cfg.masters[m.slug].feature.image)}" alt="" width="1200" height="400" loading="lazy"><b>${esc(m.name)}</b></a>`);
+  return { title: SITE, home: true, html: `
+    <div class="home-top"><section class="hero" aria-label="Welcome"><div class="hero-box">
       <h1>Selected by our Staff</h1>
       <img class="wide" src="/assets/hero/hero-wide-v3.webp" width="2000" height="588" alt="Selected by our Staff. These are our favorite apps, products and websites." fetchpriority="high">
       ${heroWomen('wide')}
       <a class="hero-go" href="#masters-start" data-scroll aria-label="Start exploring"></a>
       <img class="collage" src="/assets/hero/hero-tall-v3.webp" width="941" height="1672" alt="Selected by our Staff. These are our favorite apps, products and websites.">
       ${heroWomen('tall')}
-      <a class="hero-go-tall" href="#masters-start" data-scroll aria-label="Start exploring"></a>
+      <a class="hero-go-tall" href="${hrefM(masters[0])}" data-link aria-label="Start exploring"></a>
     </div></section>
+    <nav class="quick" aria-label="Categories"><div class="q-side">${quick.slice(0, 3).join('')}</div><div class="q-row">${quick.slice(3).join('')}</div></nav></div>
     <div class="wrap home-masters" id="masters-start">${sections}</div>` };
 }
 
@@ -217,10 +220,10 @@ const main = $('#main'), live = $('#live'), nav = $('#masters');
 nav.innerHTML = masters.map(m => `<a class="m-tab" href="${hrefM(m)}" data-link>${icon(m) || '<i class="m-gap"></i>'}<span>${esc(m.name)}</span></a>`).join('');
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-const centre = (row, el) => row && el && row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2 });
 function render(first, y = 0) {
   const url = new URL(location.href);
   const v = resolve(url);
+  document.body.classList.toggle('home', !!v.home);
   main.innerHTML = v.html;
   startHero();
   document.title = v.title;
@@ -229,9 +232,6 @@ function render(first, y = 0) {
     if (seg[0] === 'm' && a.getAttribute('href') === `/m/${seg[1]}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  // On a phone both rows scroll sideways: bring the current one into view.
-  centre(nav, $('[aria-current]', nav));
-  centre($('.chips', main), $('.chip[aria-current]', main));
   const qEl = $('#q');
   qEl.value = seg[0] === 'search' ? url.searchParams.get('q') || '' : '';
   scrollTo({ top: y, behavior: 'instant' });
@@ -247,12 +247,19 @@ async function show(y, from) {
   await ready();
   if (!document.startViewTransition || calm.matches) return render(false, y);
   if (from) from.style.viewTransitionName = 'lead';
-  document.startViewTransition(() => {
+  let drawn = false;
+  const draw = () => {
+    if (drawn) return; drawn = true;
     if (from) from.style.viewTransitionName = '';
     render(false, y);
     const lead = from && $('.lead', main);
     if (lead) lead.style.viewTransitionName = 'lead';
-  }).finished.finally(() => { const l = $('.lead', main); if (l) l.style.viewTransitionName = ''; });
+  };
+  const t = document.startViewTransition(draw);
+  // The page must never wait on the animation: if the browser is slow to start it, open the page without it.
+  const late = setTimeout(() => { if (!drawn) { t.skipTransition(); draw(); } }, 250);
+  t.ready.catch(() => {}); // skipped transitions are fine
+  t.finished.catch(() => {}).finally(() => { clearTimeout(late); const l = $('.lead', main); if (l) l.style.viewTransitionName = ''; });
 }
 function go(href, from) {
   history.replaceState({ y: scrollY }, '');
@@ -263,7 +270,7 @@ document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a'); if (!a) return;
   if (a.dataset.scroll !== undefined) { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } return; }
-  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature') ? a : a.querySelector('.ph')); }
+  if (a.hasAttribute('data-link')) { e.preventDefault(); go(a.getAttribute('href'), a.matches('.feature, .q') ? a : a.querySelector('.ph')); }
 });
 $('#search-form').addEventListener('submit', e => { e.preventDefault(); go('/search?q=' + encodeURIComponent($('#q').value.trim())); });
 history.scrollRestoration = 'manual';
