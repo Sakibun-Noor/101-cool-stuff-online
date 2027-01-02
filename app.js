@@ -71,7 +71,7 @@ function catCard(m, c) {
 /* ---------- views ---------- */
 
 /* ---------- hero: Deryck's design, only the woman changes ---------- */
-const HERO_WOMEN = ['w01','w02','w03','w04','w05','w06','w07','w08','w09','w10'];
+const HERO_WOMEN = ['n01','n02','n03','n04','n05','n06','n07','n08','n09','n10'];
 const HERO_SPOT = {
   wide: { w: 2400, h: 960, x0: 850, x1: 1660, y0: 10, y1: 960 },
   tall: { w: 941, h: 1672, x0: 299, x1: 941, y0: 152, y1: 1169 }
