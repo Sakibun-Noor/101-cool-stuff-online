@@ -125,7 +125,9 @@ function viewHome() {
   const sections = masters.map(m => {
     const mc = cfg.masters[m.slug];
     const feat = mc.feature.image;
-    const tiles = mc.featured.map(id => cById[id]).map(c => `
+    // the three chosen ones first, then the rest, reached by sliding or with the > button
+    const all = [...mc.featured.map(id => cById[id]), ...catsOf(m.id).filter(c => !mc.featured.includes(c.id))];
+    const tiles = all.map(c => `
       <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" ${SET(c.image, 780)} style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
       <div class="m-grid">
@@ -134,7 +136,8 @@ function viewHome() {
             <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
             <span class="btn-ghost">More ${arrow}</span></div>
           <div class="ph"><img src="${IMG(feat)}" ${SET(feat, 420)} style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"></div></a>
-        ${tiles}</div></section>`;
+        <div class="rail"><div class="strip">${tiles}</div>
+        ${all.length > 2 ? `<button class="slide prev" type="button" aria-label="Previous ${esc(m.name)} categories" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="slide next" type="button" aria-label="More ${esc(m.name)} categories"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}</div></div></section>`;
   }).join('');
   return { title: SITE, html: `
     <section class="hero" aria-label="Welcome"><div class="hero-box">
@@ -314,6 +317,46 @@ sForm.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch()
 sForm.addEventListener('focusout', e => { if (e.relatedTarget && !sForm.contains(e.relatedTarget)) closeSearch(); });
 document.addEventListener('pointerdown', e => { if (!sForm.contains(e.target)) { closeSearch(); sInput.blur(); } });
 history.scrollRestoration = 'manual';
+/* sideways slide in the home rows */
+const syncStrip = s => {
+  const g = s.parentElement, prev = $('.prev', g), next = $('.next', g); if (!next) return;
+  prev.hidden = s.scrollLeft < 8; next.hidden = s.scrollLeft + s.clientWidth > s.scrollWidth - 8;
+};
+const syncStrips = () => document.querySelectorAll('.strip').forEach(syncStrip);
+addEventListener('resize', syncStrips);
+new MutationObserver(syncStrips).observe($('#main'), { childList: true });
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('strip')) syncStrip(e.target); }, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.slide'); if (!b) return;
+  const s = $('.strip', b.parentElement);
+  s.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * (s.clientWidth + 12), behavior: calm.matches ? 'auto' : 'smooth' });
+});
+
+/* page skipper: one full screen of rows at a time, then back to the top */
+const skip = $('#skip-btn'), hdr = $('.site');
+new ResizeObserver(() => document.documentElement.style.setProperty('--hd', hdr.offsetHeight + 'px')).observe(hdr);
+const stops = () => {
+  const rows = [...document.querySelectorAll('.master')], n = +getComputedStyle(document.documentElement).getPropertyValue('--rows') || 2;
+  return rows.filter((_, i) => i % n === 0).map(r => Math.round(r.getBoundingClientRect().top + scrollY - hdr.offsetHeight - 14));
+};
+const syncSkip = () => {
+  const all = stops(); skip.hidden = !all.length; if (!all.length) return;
+  const end = scrollY >= all[all.length - 1] - 8;
+  skip.classList.toggle('up', end); $('span', skip).textContent = end ? 'Top' : 'Next';
+};
+let goal = 0, goalUntil = 0;
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { goalUntil = 0; }, { passive: true });
+skip.addEventListener('click', () => {
+  // while a jump is still moving, the next click counts from where it is heading
+  const from = Date.now() < goalUntil ? goal : scrollY;
+  const to = stops().find(y => y > from + 24) ?? 0;
+  goal = to; goalUntil = Date.now() + 900;
+  scrollTo({ top: to, behavior: calm.matches ? 'auto' : 'smooth' });
+});
+addEventListener('scroll', syncSkip, { passive: true });
+addEventListener('resize', syncSkip);
+new MutationObserver(syncSkip).observe($('#main'), { childList: true });
+
 /* phone menu */
 const mBtn = $('#menu-btn'), menu = $('#menu');
 const setMenu = on => { menu.hidden = !on; mBtn.setAttribute('aria-expanded', on); };
