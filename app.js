@@ -129,10 +129,11 @@ function viewHome() {
       <a class="tile" href="${hrefC(m, c)}" data-link><div class="ph"><img src="${IMG(c.image)}" ${SET(c.image, 780)} style="${FOC(c.image)}" alt="" width="1200" height="400" loading="lazy"></div><span>${esc(c.name)}</span></a>`).join('');
     return `<section class="master" id="${m.slug}" aria-labelledby="h-${m.slug}">
       <div class="m-grid">
-        <a class="feature" href="${hrefM(m)}" data-link><div class="ph"><img src="${IMG(feat)}" ${SET(feat, 820)} style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"></div>
+        <a class="feature" href="${hrefM(m)}" data-link>
           <div class="m-head${ICONS[m.slug] ? '' : ' no-ic'}">${icon(m)}
             <div class="txt"><h2 id="h-${m.slug}">${esc(m.name)}</h2><p>${esc(mc.intro)}</p></div>
-            <span class="btn-ghost">More ${arrow}</span></div></a>
+            <span class="btn-ghost">More ${arrow}</span></div>
+          <div class="ph"><img src="${IMG(feat)}" ${SET(feat, 420)} style="${FOC(feat)}" alt="" width="1200" height="400" loading="lazy"></div></a>
         ${tiles}</div></section>`;
   }).join('');
   return { title: SITE, html: `
